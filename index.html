@@ -130,6 +130,146 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--dim);fon
 .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 .foot a:hover{color:#86efac}
 @media(max-width:560px){.band{padding:28px 22px}.stats{gap:24px}}
+
+/* ===== Panneau d'administration IDRISSA DEV ===== */
+
+/* ================= Panneau d'administration IDRISSA DEV ================= */
+body.adm-open{overflow:hidden}
+.adm-link{color:var(--dim);font-size:12px;margin-left:12px;opacity:.75}
+.adm-link:hover{color:var(--g1);opacity:1}
+.adm{position:fixed;inset:0;z-index:10000;display:none;background:#f0f0f1;color:#1d2327;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:left}
+.adm.open{display:flex}
+.adm *{box-sizing:border-box}
+.adm a{text-decoration:none}
+.adm-shell{display:flex;width:100%;height:100%;min-width:0}
+.adm-side{width:224px;flex:0 0 224px;background:#1d2327;color:#c3c4c7;display:flex;flex-direction:column}
+.adm-brand{padding:20px 18px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.adm-brand .adm-logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:900;color:#04120c;background:linear-gradient(120deg,#22c55e,#06b6d4);margin-bottom:10px;font-size:15px}
+.adm-brand b{display:block;color:#fff;font-size:15px;letter-spacing:.02em}
+.adm-brand small{display:block;color:#8c8f94;font-size:11px;margin-top:2px}
+.adm-nav{padding:10px 0;display:flex;flex-direction:column;gap:2px}
+.adm-nav button{appearance:none;border:0;background:transparent;color:#c3c4c7;text-align:left;padding:11px 18px;font:600 13.5px/1.2 inherit;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%}
+.adm-nav button span.ico{width:20px;text-align:center;font-size:15px}
+.adm-nav button:hover{color:#72e0b4;background:rgba(255,255,255,.04)}
+.adm-nav button.active{color:#fff;background:#2271b1;box-shadow:inset 3px 0 0 #72e0b4}
+.adm-side-foot{margin-top:auto;padding:16px 18px;border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:#8c8f94}
+.adm-side-foot a{color:#72e0b4;font-weight:600}
+.adm-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.adm-top{flex:0 0 auto;min-height:58px;background:#fff;border-bottom:1px solid #dcdcde;display:flex;align-items:center;gap:10px;padding:10px 22px;flex-wrap:wrap}
+.adm-top h1{font:600 18px/1.2 inherit;margin:0;color:#1d2327;flex:1;min-width:160px}
+.adm-top .adm-user{display:flex;align-items:center;gap:8px;color:#50575e;font-size:12.5px}
+.adm-avatar{width:30px;height:30px;border-radius:50%;background:#2271b1;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.adm-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 24px 60px}
+.adm-inner{max-width:980px;margin:0 auto}
+.adm-panel{display:none}
+.adm-panel.active{display:block}
+.adm-title{font:700 24px/1.25 inherit;margin:0 0 4px;color:#1d2327}
+.adm-sub{color:#646970;margin:0 0 20px;font-size:13.5px}
+.adm-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:6px;padding:9px 16px;font:600 13.5px/1.2 inherit;cursor:pointer;background:#2271b1;color:#fff;white-space:nowrap}
+.adm-btn:hover{filter:brightness(1.08)}
+.adm-btn:disabled{opacity:.55;cursor:wait}
+.adm-btn.primary{background:#2271b1;color:#fff}
+.adm-btn.green{background:#00a32a;color:#fff}
+.adm-btn.ghost{background:#fff;color:#2271b1;border-color:#2271b1}
+.adm-btn.danger{background:#fff;color:#b32d2e;border-color:#b32d2e}
+.adm-btn.small{padding:6px 10px;font-size:12px}
+.adm-btn.gray{background:#f6f7f7;color:#1d2327;border-color:#c3c4c7}
+.adm-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.adm-card{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:20px 22px;margin:0 0 18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.adm-card>h2{font:600 16px/1.3 inherit;margin:0 0 4px;color:#1d2327}
+.adm-card>.adm-hint{margin:0 0 14px;color:#646970;font-size:12.5px}
+.adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 20px}
+.adm-stat{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:16px 18px}
+.adm-stat b{display:block;font-size:30px;line-height:1.1;color:#1d2327;margin-bottom:2px}
+.adm-stat span{font-size:12px;color:#646970}
+.adm-welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.adm-welcome h2{font:700 22px/1.3 inherit;margin:0 0 6px}
+.adm-welcome p{margin:0;color:#50575e;max-width:520px}
+.adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.adm-grid3{display:grid;grid-template-columns:70px 1fr;gap:14px 16px}
+.adm-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.adm-field label{font-weight:600;font-size:12.5px;color:#1d2327}
+.adm-field .adm-tip{font-size:11.5px;color:#787c82;font-weight:400}
+.adm-field input,.adm-field textarea,.adm-field select{width:100%;border:1px solid #8c8f94;border-radius:4px;padding:8px 10px;font:14px/1.45 inherit;color:#1d2327;background:#fff;outline:none}
+.adm-field textarea{resize:vertical;min-height:68px}
+.adm-field input:focus,.adm-field textarea:focus,.adm-field select:focus{border-color:#2271b1;box-shadow:0 0 0 2px rgba(34,113,177,.25)}
+.adm-field input[readonly]{background:#f6f7f7;color:#646970}
+.adm-sep{height:1px;background:#f0f0f1;margin:16px 0}
+.adm-subh{font:700 12px/1.2 inherit;color:#646970;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
+.adm-subh:first-child{margin-top:0}
+.adm-note{background:#f0f6fc;border-left:4px solid #72aee6;padding:12px 14px;border-radius:4px;font-size:12.5px;color:#1d2327;margin:12px 0}
+.adm-note.warn{background:#fcf9e8;border-left-color:#dba617}
+.adm-note.ok{background:#edfaef;border-left-color:#00a32a}
+.adm-note.bad{background:#fcf0f1;border-left-color:#d63638}
+.adm-note b{font-weight:700}
+.adm-app{border:1px solid #dcdcde;border-radius:8px;background:#fff;padding:16px 18px;margin:0 0 12px}
+.adm-app-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.adm-app-num{width:26px;height:26px;border-radius:50%;background:#2271b1;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto}
+.adm-app-title{font-weight:700;font-size:14.5px;flex:1;min-width:120px;color:#1d2327;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-app-tools{display:flex;gap:6px}
+.adm-iconbtn{border:1px solid #c3c4c7;background:#f6f7f7;color:#2c3338;border-radius:5px;width:32px;height:30px;display:grid;place-items:center;cursor:pointer;font-size:15px;padding:0}
+.adm-iconbtn:hover{border-color:#2271b1;color:#2271b1}
+.adm-iconbtn.del:hover{border-color:#d63638;color:#d63638}
+.adm-appgrid{display:grid;grid-template-columns:74px 1fr 1fr;gap:12px 14px}
+.adm-appgrid .full{grid-column:1/-1}
+.adm-appgrid .span2{grid-column:2/-1}
+.adm-empty{border:1px dashed #a7aaad;border-radius:8px;padding:28px;text-align:center;color:#646970;background:#fff}
+.adm-savebar{position:sticky;bottom:0;z-index:5;margin:18px -24px -60px;padding:12px 24px;background:rgba(255,255,255,.96);border-top:1px solid #dcdcde;display:flex;align-items:center;gap:12px;flex-wrap:wrap;backdrop-filter:blur(8px)}
+.adm-savebar .state{flex:1;color:#646970;font-size:12.5px;min-width:170px}
+.adm-savebar .state b{color:#1d2327}
+.adm-token{display:flex;gap:8px;flex-wrap:wrap}
+.adm-token input{flex:1;min-width:200px}
+.adm-login{display:none;width:100%;height:100%;align-items:center;justify-content:center;padding:24px;background:radial-gradient(700px 420px at 82% -6%,rgba(34,197,94,.22),transparent 62%),radial-gradient(680px 480px at -8% 26%,rgba(6,182,212,.18),transparent 62%),#05080f}
+.adm.login .adm-login{display:flex}
+.adm.login .adm-shell{display:none}
+.adm-login-card{width:100%;max-width:380px;background:#fff;border-radius:14px;padding:30px 28px;box-shadow:0 30px 80px rgba(0,0,0,.45);color:#1d2327}
+.adm-login-card .adm-logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#04120c;background:linear-gradient(120deg,#22c55e,#06b6d4);margin-bottom:16px}
+.adm-login-card h2{font:700 22px/1.25 inherit;margin:0 0 4px}
+.adm-login-card p{margin:0 0 18px;color:#646970;font-size:13px}
+.adm-login-card input{width:100%;border:1px solid #8c8f94;border-radius:4px;padding:11px 12px;font:15px inherit;margin-bottom:12px}
+.adm-login-card .adm-btn{width:100%}
+.adm-login-err{display:none;background:#fcf0f1;border-left:3px solid #d63638;padding:8px 10px;color:#b32d2e;font-size:12.5px;margin-bottom:10px;border-radius:3px}
+.adm-login-err.show{display:block}
+.adm-footer-note{text-align:center;color:#787c82;font-size:11.5px;margin-top:14px}
+@media(max-width:860px){
+  .adm{flex-direction:column}
+  .adm-shell{flex-direction:column}
+  .adm-side{width:100%;flex:0 0 auto;flex-direction:row;align-items:center;overflow-x:auto;scrollbar-width:none}
+  .adm-side::-webkit-scrollbar{display:none}
+  .adm-brand{display:none}
+  .adm-nav{flex-direction:row;padding:0;margin:0;flex:1}
+  .adm-nav button{padding:14px 14px;white-space:nowrap;box-shadow:none!important;border-bottom:3px solid transparent}
+  .adm-nav button.active{border-bottom-color:#72e0b4;background:rgba(255,255,255,.05)}
+  .adm-side-foot{display:none}
+  .adm-top{padding:8px 14px;min-height:50px}
+  .adm-top h1{font-size:15px;min-width:0}
+  .adm-top .adm-user span.un{display:none}
+  .adm-body{padding:18px 14px 60px}
+  .adm-stats{grid-template-columns:1fr 1fr}
+  .adm-grid2{grid-template-columns:1fr}
+  .adm-card{padding:16px 14px}
+  .adm-appgrid{grid-template-columns:1fr 1fr}
+  .adm-appgrid .span2{grid-column:1/-1}
+  .adm-appgrid .full{grid-column:1/-1}
+  .adm-savebar{margin:18px -14px -60px;padding:10px 14px}
+}
+@media(max-width:460px){
+  .adm-appgrid{grid-template-columns:1fr}
+  .adm-stats{grid-template-columns:1fr 1fr}
+}
+
+.adm-grid2 .full,.adm-grid2 .wide{grid-column:1/-1}
+.adm-toast{position:fixed;right:20px;bottom:20px;z-index:10050;max-width:min(420px,calc(100vw - 32px));background:#1d2327;color:#fff;padding:13px 16px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.adm-toast.show{opacity:1;transform:none}
+.adm-toast.ok{background:#00832d;color:#fff}
+.adm-toast.bad{background:#b32d2e;color:#fff}
+.adm-toast.info{background:#2271b1;color:#fff}
+@media(max-width:860px){.adm-toast{left:16px;right:16px;bottom:16px;max-width:none}}
+.adm code{background:#f0f0f1;border-radius:3px;padding:1px 5px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace}
+
+/* Corrections de police (heritage) */
+.adm-btn,.adm-nav button,.adm-top h1,.adm-title,.adm-card>h2,.adm-welcome h2,.adm-login-card h2,.adm-field input,.adm-field textarea,.adm-field select,.adm-login-card input{font-family:inherit}
+
 </style>
 </head>
 <body>
@@ -371,27 +511,569 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--dim);fon
 <footer>
   <div class="wrap foot">
     <div>© <span id="year">2026</span> <b style="color:#cbd5e1">IDRISSA DEV</b> — Développeur d'applications web &amp; mobiles.</div>
-    <div><a href="https://github.com/issatenor2023-ui" target="_blank" rel="noopener">github.com/issatenor2023-ui</a></div>
+    <div><a href="https://github.com/issatenor2023-ui" target="_blank" rel="noopener">github.com/issatenor2023-ui</a><a class="adm-link" href="?admin=1" title="Administration du site">⚙ Administration</a></div>
   </div>
 </footer>
 
+
+<!-- ================= PANNEAU D'ADMINISTRATION IDRISSA DEV ================= -->
+<div class="adm" id="adm" aria-hidden="true">
+  <div class="adm-login" id="admLogin">
+    <form class="adm-login-card" id="admLoginForm" autocomplete="off">
+      <div class="adm-logo" id="admLoginLogo">ID</div>
+      <h2>Administration du site</h2>
+      <p>Connectez-vous pour modifier IDRISSA DEV.</p>
+      <div class="adm-login-err" id="admLoginErr">Mot de passe incorrect. Réessayez.</div>
+      <input type="password" id="admPass" placeholder="Mot de passe administrateur" autocomplete="current-password" aria-label="Mot de passe administrateur">
+      <button class="adm-btn primary" type="submit">Se connecter</button>
+      <div class="adm-footer-note">Espace réservé à Idrissa Bangoura.</div>
+    </form>
+  </div>
+
+  <div class="adm-shell">
+    <aside class="adm-side">
+      <div class="adm-brand">
+        <div class="adm-logo" id="admLogo">ID</div>
+        <b id="admBrandName">IDRISSA DEV</b>
+        <small>Administration du site</small>
+      </div>
+      <nav class="adm-nav" id="admNav">
+        <button type="button" data-tab="dash" class="active"><span class="ico">▦</span>Tableau de bord</button>
+        <button type="button" data-tab="content"><span class="ico">✎</span>Contenu du site</button>
+        <button type="button" data-tab="apps"><span class="ico">▤</span>Applications</button>
+        <button type="button" data-tab="settings"><span class="ico">⚙</span>Réglages</button>
+      </nav>
+      <div class="adm-side-foot">Site en ligne :<br><a href="https://idrissdev.dpdns.org/" target="_blank" rel="noopener">idrissdev.dpdns.org</a><br><br>Panneau intégré · version 2</div>
+    </aside>
+
+    <div class="adm-main">
+      <div class="adm-top">
+        <h1 id="admTopTitle">Tableau de bord</h1>
+        <a class="adm-btn ghost small" href="./" target="_blank" rel="noopener">👁 Aperçu</a>
+        <button type="button" class="adm-btn green small" data-publish>☁ Publier</button>
+        <div class="adm-user"><div class="adm-avatar">IB</div><span class="un">Idrissa</span><button type="button" class="adm-btn gray small" id="admLogout">Quitter</button></div>
+      </div>
+
+      <div class="adm-body" id="admBody">
+
+        <div class="adm-panel active" id="panel-dash">
+          <div class="adm-inner">
+            <h2 class="adm-title">Tableau de bord</h2>
+            <p class="adm-sub">Bienvenue Idrissa. Modifiez le contenu, regardez l'aperçu, puis publiez.</p>
+            <div class="adm-card">
+              <div class="adm-welcome">
+                <div>
+                  <h2>Votre site est en ligne 🎉</h2>
+                  <p>Chaque modification est d'abord enregistrée comme brouillon sur cet appareil. Le bouton <b>Publier</b> envoie la nouvelle version sur GitHub Pages.</p>
+                </div>
+                <div class="adm-actions">
+                  <button type="button" class="adm-btn ghost" data-goto="content">Modifier le contenu</button>
+                  <button type="button" class="adm-btn ghost" data-goto="apps">Gérer les applications</button>
+                </div>
+              </div>
+            </div>
+            <div class="adm-stats">
+              <div class="adm-stat"><b id="statApps">15</b><span>applications publiées</span></div>
+              <div class="adm-stat"><b id="statFields">53</b><span>textes modifiables</span></div>
+              <div class="adm-stat"><b id="statDraft" style="font-size:20px;line-height:1.25">—</b><span>état des modifications</span></div>
+              <div class="adm-stat"><b id="statToken" style="font-size:20px;line-height:1.25">—</b><span>connexion GitHub</span></div>
+            </div>
+            <div class="adm-card">
+              <h2>Publication</h2>
+              <p class="adm-hint">Pour publier directement depuis ce panneau, enregistrez d'abord un jeton GitHub dans l'onglet Réglages. Sans jeton, vous pouvez tout de même préparer et prévisualiser vos modifications.</p>
+              <div class="adm-note" id="admDashStatus">Aucune publication effectuée depuis ce panneau pour le moment.</div>
+              <div class="adm-actions">
+                <button type="button" class="adm-btn primary" data-goto="content">✎ Modifier le site</button>
+                <button type="button" class="adm-btn ghost" data-goto="settings">⚙ Configurer la publication</button>
+                <a class="adm-btn gray" href="./" target="_blank" rel="noopener">👁 Voir l'aperçu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-panel" id="panel-content">
+          <div class="adm-inner">
+            <h2 class="adm-title">Contenu du site</h2>
+            <p class="adm-sub">Modifiez les textes ci-dessous : l'aperçu du site se met à jour immédiatement. Les changements sont enregistrés automatiquement en brouillon.</p>
+            <div id="admContentForms"></div>
+            <div class="adm-savebar">
+              <div class="state adm-state">—</div>
+              <a class="adm-btn gray small" href="./" target="_blank" rel="noopener">👁 Aperçu</a>
+              <button type="button" class="adm-btn green small" data-publish>☁ Publier sur le site</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-panel" id="panel-apps">
+          <div class="adm-inner">
+            <h2 class="adm-title">Mes applications</h2>
+            <p class="adm-sub">Ajoutez, modifiez, réorganisez ou supprimez les applications affichées dans le portefeuille du site.</p>
+            <div class="adm-actions" style="margin-bottom:16px">
+              <button type="button" class="adm-btn ghost" id="admAddApp">＋ Ajouter une application</button>
+              <span style="color:#646970;font-size:12.5px"><b id="admAppsCount">15</b> application(s) affichée(s)</span>
+            </div>
+            <div id="admAppsList"></div>
+            <div class="adm-savebar">
+              <div class="state adm-state">—</div>
+              <a class="adm-btn gray small" href="./" target="_blank" rel="noopener">👁 Aperçu</a>
+              <button type="button" class="adm-btn green small" data-publish>☁ Publier sur le site</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-panel" id="panel-settings">
+          <div class="adm-inner">
+            <h2 class="adm-title">Réglages &amp; publication</h2>
+            <p class="adm-sub">Reliez le panneau à votre dépôt GitHub pour publier le site en un clic.</p>
+
+            <div class="adm-card">
+              <h2>Connexion GitHub</h2>
+              <p class="adm-hint">Le jeton reste uniquement dans ce navigateur et sert à mettre à jour le fichier index.html de votre dépôt. Ne le partagez avec personne.</p>
+              <div class="adm-note" id="admTokenStatus"></div>
+              <div class="adm-field">
+                <label for="admToken">Jeton GitHub (Personal Access Token)</label>
+                <div class="adm-token">
+                  <input type="password" id="admToken" placeholder="github_pat_… ou ghp_…" autocomplete="off" spellcheck="false">
+                  <button type="button" class="adm-btn" id="admSaveToken">Enregistrer</button>
+                </div>
+              </div>
+              <div class="adm-actions" style="margin-top:12px">
+                <a class="adm-btn ghost small" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Créer un jeton GitHub</a>
+                <button type="button" class="adm-btn gray small" id="admTestToken">Tester le jeton</button>
+                <button type="button" class="adm-btn danger small" id="admClearToken">Supprimer le jeton</button>
+              </div>
+              <div class="adm-note warn" style="margin-top:14px">
+                <b>Comment créer le jeton :</b> sur la page GitHub, donnez-lui un nom (par ex. <i>IDRISSA DEV Admin</i>), choisissez une expiration (90 jours ou 1 an), <b>Repository access</b> → <i>Only select repositories</i> → <code>issatenor2023-ui/idrissadev</code>, puis <b>Permissions → Contents → Read and write</b>. Générez-le, copiez-le et collez-le dans le champ ci-dessus.
+              </div>
+            </div>
+
+            <div class="adm-card">
+              <h2>Dépôt et site</h2>
+              <div class="adm-grid2">
+                <div class="adm-field"><label>Dépôt GitHub</label><input type="text" value="issatenor2023-ui/idrissadev" readonly></div>
+                <div class="adm-field"><label>Branche / fichier</label><input type="text" value="main · index.html" readonly></div>
+                <div class="adm-field"><label>Adresse publique</label><input type="text" value="https://idrissdev.dpdns.org/" readonly></div>
+                <div class="adm-field"><label>Domaine personnalisé</label><input type="text" value="idrissdev.dpdns.org" readonly></div>
+              </div>
+              <div class="adm-note" id="admLastPub" style="margin-top:14px"></div>
+            </div>
+
+            <div class="adm-card">
+              <h2>Publier maintenant</h2>
+              <p class="adm-hint">Après la publication, GitHub Pages met le site à jour en 1 à 2 minutes environ.</p>
+              <div class="adm-actions">
+                <button type="button" class="adm-btn green" data-publish>☁ Publier mes modifications</button>
+                <button type="button" class="adm-btn gray" id="admDownload">⬇ Télécharger le HTML modifié</button>
+                <button type="button" class="adm-btn danger" id="admReset">↺ Annuler mes modifications non publiées</button>
+              </div>
+              <div class="adm-note" id="admSettingsStatus"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="adm-toast" id="admToast"></div>
+</div>
+
+<script type="application/json" id="idrissadev-content">{"version":2,"content":{"brand.mark":"ID","brand.name":"IDRISSA DEV","brand.sub":"DÉVELOPPEUR D'APPLICATIONS","meta.title":"IDRISSA DEV — Développeur d'applications web & mobiles","meta.description":"Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction, sécurité.","hero.pill":"Développeur d'applications web & mobiles","hero.title1":"Je transforme des idées en ","hero.title2":"applications utiles","hero.title3":".","hero.lead":"Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion, traduction et sécurité. Simples, rapides, pensées pour être utiles au quotidien.","hero.cta1":"Découvrir mes applications","hero.cta2":"Voir mon GitHub","hero.stat1.value":"30+","hero.stat1.label":"projets publiés","hero.stat2.value":"15+","hero.stat2.label":"applications en ligne","hero.stat3.value":"100 %","hero.stat3.label":"dans le navigateur","hero.badge":"Applications dispos. en APK","services.kicker":"Ce que je fais","services.title":"Des applications qui règlent de vrais problèmes.","services.lead":"De l'idée jusqu'à l'application installée sur votre téléphone, en passant par la mise en ligne.","services.i0.icon":"🤖","services.i0.title":"IA locale & vision","services.i0.text":"Détection de visages, d'objets ou de postes par caméra, reconnaissance de plaques, comptage — le traitement reste dans l'appareil.","services.i1.icon":"🎓","services.i1.title":"Éducation & gestion","services.i1.text":"Générateurs de QCM, quiz de formation, gestion scolaire, bibliothèque numérique, outils d'étude et de révision.","services.i2.icon":"📱","services.i2.title":"Web & Android","services.i2.text":"Sites et applications installables (PWA, APK), traduction et sous-titres en direct, assistants IA et outils métiers.","apps.kicker":"Portefeuille","apps.title":"Mes applications","apps.lead":"Choisissez une catégorie. Chaque application s'ouvre directement dans votre navigateur.","approach.kicker":"Mon approche","approach.title":"Trois principes dans chaque projet.","approach.i0.num":"01","approach.i0.title":"Hors ligne d'abord","approach.i0.text":"Quand c'est possible, tout fonctionne sans connexion et les données restent sur l'appareil.","approach.i1.num":"02","approach.i1.title":"Simple et utile","approach.i1.text":"Une interface claire, en français, qui va droit au but sans compétence technique.","approach.i2.num":"03","approach.i2.title":"Sécurisé par défaut","approach.i2.text":"Pas de comptes inutiles, pas de données envoyées à des tiers, des permissions réduites au minimum.","contact.title":"Un projet, une idée, une application ?","contact.text":"Écrivez-moi ou retrouvez tout mon code sur GitHub. Je réponds avec plaisir.","contact.email":"issatenor2023@gmail.com","contact.emailLabel":"✉️ Me contacter","contact.githubUrl":"https://github.com/issatenor2023-ui","contact.githubLabel":"GitHub","footer.tagline":"Développeur d'applications web & mobiles.","footer.githubLabel":"github.com/issatenor2023-ui"},"apps":[{"id":"app-nimba-nemotron","cat":"ia","icon":"🧠","tag":"IA · Chat","title":"Nimba Nemotron","desc":"Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.","url":"https://issatenor2023-ui.github.io/nimba-nemotron/"},{"id":"app-nimba-face","cat":"ia","icon":"🙂","tag":"Reconnaissance","title":"Nimba Face","desc":"Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.","url":"https://issatenor2023-ui.github.io/nimba-face/"},{"id":"app-sentinelle-poste","cat":"ia","icon":"🛡️","tag":"Surveillance","title":"Sentinelle Poste","desc":"Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.","url":"https://issatenor2023-ui.github.io/sentinelle-poste/"},{"id":"app-santigui-v2","cat":"ia","icon":"👁️","tag":"Détection d'objets","title":"Santigui V2","desc":"Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.","url":"https://issatenor2023-ui.github.io/santigui-v2/"},{"id":"app-count-vision-ai","cat":"ia","icon":"🔢","tag":"Comptage","title":"Count Vision AI","desc":"Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.","url":"https://issatenor2023-ui.github.io/count-vision-ai/"},{"id":"app-lecteur-plaques","cat":"ia","icon":"🚗","tag":"Plaques","title":"Lecteur de plaques","desc":"Lit les plaques d'immatriculation par la caméra, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/lecteur-plaques/"},{"id":"app-nimba-quiz","cat":"edu","icon":"📝","tag":"QCM","title":"Nimba Quiz","desc":"Génère des QCM à partir d'un PDF et produit un quiz interactif hors ligne, à partager avec les élèves.","url":"https://issatenor2023-ui.github.io/nimba-quiz/"},{"id":"app-quiz-enppc","cat":"edu","icon":"⚖️","tag":"Formation","title":"Quiz ENPPC","desc":"Quiz de formation sur la procédure pénale et le droit pénal guinéens, avec espace formateur.","url":"https://issatenor2023-ui.github.io/quiz-enppc/"},{"id":"app-ecc-app","cat":"edu","icon":"📚","tag":"Compétences","title":"Nimba ECC","desc":"Catalogue interactif des compétences, des agents et des commandes, pensé comme un référentiel vivant.","url":"https://issatenor2023-ui.github.io/ecc-app/"},{"id":"app-nimba-cicada","cat":"pro","icon":"🎙️","tag":"Traduction","title":"Nimba Traduction","desc":"Sous-titres bilingues en direct, traduction, interprète et notes de réunion, directement dans le navigateur.","url":"https://issatenor2023-ui.github.io/nimba-cicada/"},{"id":"app-nimba-ceo-cto","cat":"pro","icon":"🏢","tag":"Entreprise IA","title":"Nimba CEO CTO","desc":"L'entreprise pilotée par IA : organigramme CEO → CTO, objectifs, tâches et discussion avec vos agents.","url":"https://issatenor2023-ui.github.io/nimba-ceo-cto/"},{"id":"app-nimba-design","cat":"pro","icon":"🎨","tag":"Création","title":"Nimba Design","desc":"Retouche photo avec détourage, montage vidéo avec incrustation, diaporama et export PowerPoint.","url":"https://issatenor2023-ui.github.io/nimba-design/"},{"id":"app-qr-pass","cat":"pro","icon":"🎫","tag":"Accès","title":"QR Pass","desc":"Génération de badges QR, lecture par caméra, vérification et journal des entrées et sorties.","url":"https://issatenor2023-ui.github.io/qr-pass/"},{"id":"app-nimba-browser","cat":"pro","icon":"🧭","tag":"Navigation","title":"Nimba Browser","desc":"Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/nimba-browser/"},{"id":"app-allo-police","cat":"pro","icon":"🚨","tag":"Urgence","title":"Allo Police","desc":"Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.","url":"https://issatenor2023-ui.github.io/allo-police/"}]}</script>
 <script>
+
 (function(){
-  var btns = document.querySelectorAll('#filters .fbtn');
-  var cards = document.querySelectorAll('#grid .card');
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].addEventListener('click', function(){
-      var cat = this.getAttribute('data-cat');
-      for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
-      this.classList.add('active');
-      for (var k = 0; k < cards.length; k++) {
-        var c = cards[k];
-        c.classList.toggle('hide', cat !== 'all' && c.getAttribute('data-cat') !== cat);
+"use strict";
+var OWNER="issatenor2023-ui", REPO="idrissadev", BRANCH="main", FILE="index.html";
+var ADMIN_HASH="cdccf4a4aa6a95a085db1fe87b0de8e51cd5b1021480db9dd5ec807604c83011";
+var DRAFT_KEY="idrissadev_admin_draft_v2";
+var TOKEN_KEY="idrissadev_github_token_v1";
+var LASTPUB_KEY="idrissadev_last_publish_v1";
+var SESSION_KEY="idrissadev_admin_session";
+var DEFAULT_MODEL={  "version": 2,  "content": {    "brand.mark": "ID",    "brand.name": "IDRISSA DEV",    "brand.sub": "DÉVELOPPEUR D'APPLICATIONS",    "meta.title": "IDRISSA DEV — Développeur d'applications web & mobiles",    "meta.description": "Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction, sécurité.",    "hero.pill": "Développeur d'applications web & mobiles",    "hero.title1": "Je transforme des idées en ",    "hero.title2": "applications utiles",    "hero.title3": ".",    "hero.lead": "Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion, traduction et sécurité. Simples, rapides, pensées pour être utiles au quotidien.",    "hero.cta1": "Découvrir mes applications",    "hero.cta2": "Voir mon GitHub",    "hero.stat1.value": "30+",    "hero.stat1.label": "projets publiés",    "hero.stat2.value": "15+",    "hero.stat2.label": "applications en ligne",    "hero.stat3.value": "100 %",    "hero.stat3.label": "dans le navigateur",    "hero.badge": "Applications dispos. en APK",    "services.kicker": "Ce que je fais",    "services.title": "Des applications qui règlent de vrais problèmes.",    "services.lead": "De l'idée jusqu'à l'application installée sur votre téléphone, en passant par la mise en ligne.",    "services.i0.icon": "🤖",    "services.i0.title": "IA locale & vision",    "services.i0.text": "Détection de visages, d'objets ou de postes par caméra, reconnaissance de plaques, comptage — le traitement reste dans l'appareil.",    "services.i1.icon": "🎓",    "services.i1.title": "Éducation & gestion",    "services.i1.text": "Générateurs de QCM, quiz de formation, gestion scolaire, bibliothèque numérique, outils d'étude et de révision.",    "services.i2.icon": "📱",    "services.i2.title": "Web & Android",    "services.i2.text": "Sites et applications installables (PWA, APK), traduction et sous-titres en direct, assistants IA et outils métiers.",    "apps.kicker": "Portefeuille",    "apps.title": "Mes applications",    "apps.lead": "Choisissez une catégorie. Chaque application s'ouvre directement dans votre navigateur.",    "approach.kicker": "Mon approche",    "approach.title": "Trois principes dans chaque projet.",    "approach.i0.num": "01",    "approach.i0.title": "Hors ligne d'abord",    "approach.i0.text": "Quand c'est possible, tout fonctionne sans connexion et les données restent sur l'appareil.",    "approach.i1.num": "02",    "approach.i1.title": "Simple et utile",    "approach.i1.text": "Une interface claire, en français, qui va droit au but sans compétence technique.",    "approach.i2.num": "03",    "approach.i2.title": "Sécurisé par défaut",    "approach.i2.text": "Pas de comptes inutiles, pas de données envoyées à des tiers, des permissions réduites au minimum.",    "contact.title": "Un projet, une idée, une application ?",    "contact.text": "Écrivez-moi ou retrouvez tout mon code sur GitHub. Je réponds avec plaisir.",    "contact.email": "issatenor2023@gmail.com",    "contact.emailLabel": "✉️ Me contacter",    "contact.githubUrl": "https://github.com/issatenor2023-ui",    "contact.githubLabel": "GitHub",    "footer.tagline": "Développeur d'applications web & mobiles.",    "footer.githubLabel": "github.com/issatenor2023-ui"  },  "apps": [    {      "id": "app-nimba-nemotron",      "cat": "ia",      "icon": "🧠",      "tag": "IA · Chat",      "title": "Nimba Nemotron",      "desc": "Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.",      "url": "https://issatenor2023-ui.github.io/nimba-nemotron/"    },    {      "id": "app-nimba-face",      "cat": "ia",      "icon": "🙂",      "tag": "Reconnaissance",      "title": "Nimba Face",      "desc": "Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.",      "url": "https://issatenor2023-ui.github.io/nimba-face/"    },    {      "id": "app-sentinelle-poste",      "cat": "ia",      "icon": "🛡️",      "tag": "Surveillance",      "title": "Sentinelle Poste",      "desc": "Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.",      "url": "https://issatenor2023-ui.github.io/sentinelle-poste/"    },    {      "id": "app-santigui-v2",      "cat": "ia",      "icon": "👁️",      "tag": "Détection d'objets",      "title": "Santigui V2",      "desc": "Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.",      "url": "https://issatenor2023-ui.github.io/santigui-v2/"    },    {      "id": "app-count-vision-ai",      "cat": "ia",      "icon": "🔢",      "tag": "Comptage",      "title": "Count Vision AI",      "desc": "Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.",      "url": "https://issatenor2023-ui.github.io/count-vision-ai/"    },    {      "id": "app-lecteur-plaques",      "cat": "ia",      "icon": "🚗",      "tag": "Plaques",      "title": "Lecteur de plaques",      "desc": "Lit les plaques d'immatriculation par la caméra, en français, anglais et russe.",      "url": "https://issatenor2023-ui.github.io/lecteur-plaques/"    },    {      "id": "app-nimba-quiz",      "cat": "edu",      "icon": "📝",      "tag": "QCM",      "title": "Nimba Quiz",      "desc": "Génère des QCM à partir d'un PDF et produit un quiz interactif hors ligne, à partager avec les élèves.",      "url": "https://issatenor2023-ui.github.io/nimba-quiz/"    },    {      "id": "app-quiz-enppc",      "cat": "edu",      "icon": "⚖️",      "tag": "Formation",      "title": "Quiz ENPPC",      "desc": "Quiz de formation sur la procédure pénale et le droit pénal guinéens, avec espace formateur.",      "url": "https://issatenor2023-ui.github.io/quiz-enppc/"    },    {      "id": "app-ecc-app",      "cat": "edu",      "icon": "📚",      "tag": "Compétences",      "title": "Nimba ECC",      "desc": "Catalogue interactif des compétences, des agents et des commandes, pensé comme un référentiel vivant.",      "url": "https://issatenor2023-ui.github.io/ecc-app/"    },    {      "id": "app-nimba-cicada",      "cat": "pro",      "icon": "🎙️",      "tag": "Traduction",      "title": "Nimba Traduction",      "desc": "Sous-titres bilingues en direct, traduction, interprète et notes de réunion, directement dans le navigateur.",      "url": "https://issatenor2023-ui.github.io/nimba-cicada/"    },    {      "id": "app-nimba-ceo-cto",      "cat": "pro",      "icon": "🏢",      "tag": "Entreprise IA",      "title": "Nimba CEO CTO",      "desc": "L'entreprise pilotée par IA : organigramme CEO → CTO, objectifs, tâches et discussion avec vos agents.",      "url": "https://issatenor2023-ui.github.io/nimba-ceo-cto/"    },    {      "id": "app-nimba-design",      "cat": "pro",      "icon": "🎨",      "tag": "Création",      "title": "Nimba Design",      "desc": "Retouche photo avec détourage, montage vidéo avec incrustation, diaporama et export PowerPoint.",      "url": "https://issatenor2023-ui.github.io/nimba-design/"    },    {      "id": "app-qr-pass",      "cat": "pro",      "icon": "🎫",      "tag": "Accès",      "title": "QR Pass",      "desc": "Génération de badges QR, lecture par caméra, vérification et journal des entrées et sorties.",      "url": "https://issatenor2023-ui.github.io/qr-pass/"    },    {      "id": "app-nimba-browser",      "cat": "pro",      "icon": "🧭",      "tag": "Navigation",      "title": "Nimba Browser",      "desc": "Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.",      "url": "https://issatenor2023-ui.github.io/nimba-browser/"    },    {      "id": "app-allo-police",      "cat": "pro",      "icon": "🚨",      "tag": "Urgence",      "title": "Allo Police",      "desc": "Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.",      "url": "https://issatenor2023-ui.github.io/allo-police/"    }  ]};
+
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function $(s,r){return (r||document).querySelector(s);}
+function $(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!==undefined&&txt!==null)e.textContent=txt; return e;}
+function cleanUrl(u){u=String(u||"").trim(); if(!u)return "#"; if(/^https?:\/\//i.test(u))return u; if(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(u))return "https://"+u; return "#";}
+
+/* ---------- Modèle : version publiée dans le fichier + brouillon local ---------- */
+var embedEl=document.getElementById("idrissadev-content");
+var baseModel=clone(DEFAULT_MODEL);
+if(embedEl){
+  try{
+    var emb=JSON.parse(embedEl.textContent);
+    if(emb&&emb.content&&Array.isArray(emb.apps)) baseModel={version:2,content:Object.assign({},DEFAULT_MODEL.content,emb.content),apps:emb.apps};
+  }catch(e){}
+}
+var model=clone(baseModel);
+var draftExists=false, draftTime="";
+try{
+  var rawDraft=localStorage.getItem(DRAFT_KEY);
+  if(rawDraft){
+    var d=JSON.parse(rawDraft);
+    if(d&&d.content&&Array.isArray(d.apps)){
+      var dNorm={version:2,content:d.content,apps:d.apps};
+      if(JSON.stringify(dNorm)===JSON.stringify(baseModel)){ localStorage.removeItem(DRAFT_KEY); }
+      else{
+        model={version:2,content:Object.assign({},baseModel.content,d.content),apps:d.apps};
+        draftExists=true; draftTime=d._savedAt||"";
       }
-    });
+    }
   }
-  var y = document.getElementById('year'); if (y) y.textContent = String(new Date().getFullYear());
+}catch(e){}
+
+/* ---------- Rendu du site à partir du modèle ---------- */
+var currentCat="all";
+function applyModel(){
+  var c=model.content;
+  document.title=c["meta.title"]||"IDRISSA DEV";
+  var md=$('meta[name="description"]'); if(md)md.setAttribute("content",c["meta.description"]||"");
+  $(".adm-logo").forEach(function(x){x.textContent=c["brand.mark"]||"ID";});
+  var bs=$(".brand > span:not(.mark)");
+  if(bs){ bs.textContent=""; bs.appendChild(document.createTextNode(c["brand.name"]||"")); var sm=el("small",null,c["brand.sub"]||""); bs.appendChild(sm); }
+  var gh=$("a.navgh"); if(gh){ gh.href=cleanUrl(c["contact.githubUrl"]); var gs=gh.querySelector("span"); if(gs)gs.textContent=c["contact.githubLabel"]||"GitHub"; }
+  var pill=$(".hero .pill");
+  if(pill){ pill.textContent=""; var dot=el("i"); pill.appendChild(dot); pill.appendChild(document.createTextNode(c["hero.pill"]||"")); }
+  var h1=$(".hero h1");
+  if(h1){ h1.textContent=""; h1.appendChild(document.createTextNode(c["hero.title1"]||"")); h1.appendChild(el("span","grad",c["hero.title2"]||"")); h1.appendChild(document.createTextNode(c["hero.title3"]||"")); }
+  var lead=$(".hero .lead"); if(lead)lead.textContent=c["hero.lead"]||"";
+  var b1=$(".hero .cta .btn.primary");
+  if(b1){ b1.textContent=c["hero.cta1"]||""; var ar=el("span",null,"→"); ar.setAttribute("aria-hidden","true"); b1.appendChild(document.createTextNode(" ")); b1.appendChild(ar); }
+  var b2=$(".hero .cta .btn.ghost"); if(b2)b2.textContent=c["hero.cta2"]||"";
+  $(".hero .stats .stat").forEach(function(st,i){
+    var n=i+1; var v=st.querySelector("b em"); if(v)v.textContent=c["hero.stat"+n+".value"]||"";
+    var l=st.querySelector("span"); if(l)l.textContent=c["hero.stat"+n+".label"]||"";
+  });
+  var badge=$(".badge-float");
+  if(badge){ badge.textContent=""; badge.appendChild(el("b",null,"●")); badge.appendChild(document.createTextNode(" "+(c["hero.badge"]||""))); }
+  ["kicker","title","lead"].forEach(function(k){var e=$("#services .sec-head "+ (k==="kicker"?".kicker":k==="title"?"h2":"p")); if(e)e.textContent=c["services."+k]||"";});
+  $("#services .pillar").forEach(function(p,i){var ic=p.querySelector(".ic"); if(ic)ic.textContent=c["services.i"+i+".icon"]||""; var h=p.querySelector("h3"); if(h)h.textContent=c["services.i"+i+".title"]||""; var t=p.querySelector("p"); if(t)t.textContent=c["services.i"+i+".text"]||"";});
+  var ak=$("#apps .sec-head .kicker"); if(ak)ak.textContent=c["apps.kicker"]||"";
+  var at=$("#apps .sec-head h2"); if(at)at.textContent=c["apps.title"]||"";
+  var al=$("#apps .sec-head p"); if(al)al.textContent=c["apps.lead"]||"";
+  var pk=$("#approach .sec-head .kicker"); if(pk)pk.textContent=c["approach.kicker"]||"";
+  var pt=$("#approach .sec-head h2"); if(pt)pt.textContent=c["approach.title"]||"";
+  $("#approach .principles .pr").forEach(function(p,i){var n=p.querySelector(".num"); if(n)n.textContent=c["approach.i"+i+".num"]||""; var b=p.querySelector("b"); if(b)b.textContent=c["approach.i"+i+".title"]||""; var s=p.querySelector("span"); if(s)s.textContent=c["approach.i"+i+".text"]||"";});
+  var ch=$("#contact .band h2"); if(ch)ch.textContent=c["contact.title"]||"";
+  var cp=$("#contact .band p"); if(cp)cp.textContent=c["contact.text"]||"";
+  var cm=$("#contact .band .btn.primary"); if(cm){ cm.href="mailto:"+String(c["contact.email"]||"").trim(); cm.textContent=c["contact.emailLabel"]||"Me contacter"; }
+  var cg=$("#contact .band .btn.ghost"); if(cg){ cg.href=cleanUrl(c["contact.githubUrl"]); cg.textContent=c["contact.githubLabel"]||"GitHub"; }
+  var f1=$("footer .foot > div:first-child");
+  if(f1){ f1.textContent=""; f1.appendChild(document.createTextNode("© ")); var yr=el("span",null,String(new Date().getFullYear())); yr.id="year"; f1.appendChild(yr); f1.appendChild(document.createTextNode(" ")); var fb=el("b",null,c["brand.name"]||"IDRISSA DEV"); fb.style.color="#cbd5e1"; f1.appendChild(fb); f1.appendChild(document.createTextNode(" — "+(c["footer.tagline"]||""))); }
+  var fl=$("footer .foot > div:nth-child(2) a:not(.adm-link)"); if(fl){ fl.href=cleanUrl(c["contact.githubUrl"]); fl.textContent=c["footer.githubLabel"]||""; }
+  renderApps();
+}
+function applyFilter(){
+  $("#grid .card").forEach(function(card){ var cat=card.getAttribute("data-cat"); card.classList.toggle("hide",currentCat!=="all" && cat!==currentCat); });
+  $("#filters .fbtn").forEach(function(b){ b.classList.toggle("active",b.getAttribute("data-cat")===currentCat); });
+}
+function renderApps(){
+  var grid=document.getElementById("grid"); if(!grid)return;
+  grid.textContent="";
+  model.apps.forEach(function(app){
+    var a=el("a","card"); a.setAttribute("data-cat",app.cat||"pro"); a.href=cleanUrl(app.url); a.target="_blank"; a.rel="noopener";
+    var top=el("div","top"); top.appendChild(el("div","appic",app.icon||"✨")); top.appendChild(el("span","tag",app.tag||""));
+    a.appendChild(top); a.appendChild(el("h3",null,app.title||"Nouvelle application")); a.appendChild(el("p",null,app.desc||""));
+    var go=el("span","go","Ouvrir "); go.appendChild(el("span",null,"→")); a.appendChild(go); grid.appendChild(a);
+  });
+  applyFilter();
+}
+function onFilterClick(){
+  var cat=this.getAttribute("data-cat")||"all"; currentCat=cat; applyFilter();
+}
+$("#filters .fbtn").forEach(function(b){ b.addEventListener("click",onFilterClick); });
+
+/* ---------- Brouillon local ---------- */
+var saveTimer=null, draftLabel="";
+function updateStateUI(){
+  var msg=draftExists ? ("Brouillon enregistré sur cet appareil"+(draftTime?" à "+draftTime:"")+" — pas encore publié.") : "Aucune modification en attente : le site correspond à la version publiée.";
+  $(".adm-state").forEach(function(x){ x.innerHTML=""; var b=el("b",null,draftExists?"● Brouillon non publié":"✓ À jour"); x.appendChild(b); x.appendChild(document.createTextNode(" — "+msg)); });
+  var sd=document.getElementById("statDraft"); if(sd)sd.textContent=draftExists?"Brouillon":"À jour";
+  var sf=document.getElementById("statFields"); if(sf)sf.textContent=String(Object.keys(model.content).length);
+  var sa=document.getElementById("statApps"); if(sa)sa.textContent=String(model.apps.length);
+  var st=document.getElementById("statToken"); if(st)st.textContent=getToken()?"Connecté":"Absent";
+}
+function saveDraftNow(){
+  draftTime=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  var copy=clone(model); copy._savedAt=draftTime;
+  try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(copy)); draftExists=true; }catch(e){}
+  updateStateUI(); refreshDashStatus();
+}
+function onModelChange(){
+  applyModel();
+  var st=document.querySelector(".adm-state"); if(st)st.textContent="Enregistrement du brouillon…";
+  clearTimeout(saveTimer); saveTimer=setTimeout(saveDraftNow,280);
+}
+
+/* ---------- Connexion administrateur ---------- */
+var adm=document.getElementById("adm");
+function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");}
+function sha256(str){ if(window.crypto&&crypto.subtle) return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(hex); return Promise.reject(new Error("Connexion sécurisée indisponible sur cette page.")); }
+function openLogin(){
+  adm.classList.add("open","login"); adm.setAttribute("aria-hidden","false"); document.body.classList.add("adm-open");
+  var e=document.getElementById("admLoginErr"); if(e)e.classList.remove("show");
+  setTimeout(function(){var p=document.getElementById("admPass"); if(p)p.focus();},80);
+}
+function openAdmin(){
+  adm.classList.add("open"); adm.classList.remove("login"); adm.setAttribute("aria-hidden","false"); document.body.classList.add("adm-open");
+  refreshDashStatus(); updateStateUI(); updateTokenUI(); renderLastPub();
+  switchTab("dash");
+}
+function closeAdmin(){
+  adm.classList.remove("open","login"); adm.setAttribute("aria-hidden","true"); document.body.classList.remove("adm-open");
+  try{ history.replaceState(null,"",location.pathname); }catch(e){}
+}
+document.getElementById("admLoginForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var input=document.getElementById("admPass"), err=document.getElementById("admLoginErr"); if(!input)return;
+  var val=input.value||"";
+  if(!val){ err.textContent="Saisissez le mot de passe."; err.classList.add("show"); return; }
+  sha256(val).then(function(h){
+    if(h===ADMIN_HASH){ try{sessionStorage.setItem(SESSION_KEY,"1");}catch(e){} input.value=""; err.classList.remove("show"); try{history.replaceState(null,"","?admin=1");}catch(e){} openAdmin(); }
+    else{ err.textContent="Mot de passe incorrect. Réessayez."; err.classList.add("show"); input.value=""; input.focus(); }
+  }).catch(function(e){ err.textContent=e.message||"Erreur de connexion."; err.classList.add("show"); });
+});
+document.getElementById("admLogout").addEventListener("click",function(){ try{sessionStorage.removeItem(SESSION_KEY);}catch(e){} closeAdmin(); });
+
+/* ---------- Navigation entre les onglets ---------- */
+var TAB_TITLES={dash:"Tableau de bord",content:"Contenu du site",apps:"Applications",settings:"Réglages & publication"};
+function switchTab(tab){
+  $("#admNav button").forEach(function(b){ b.classList.toggle("active",b.getAttribute("data-tab")===tab); });
+  $("#adm .adm-panel").forEach(function(p){ p.classList.toggle("active",p.id==="panel-"+tab); });
+  var t=document.getElementById("admTopTitle"); if(t)t.textContent=TAB_TITLES[tab]||"Administration";
+  var body=document.getElementById("admBody"); if(body)body.scrollTop=0;
+}
+$("#admNav button").forEach(function(b){ b.addEventListener("click",function(){ switchTab(b.getAttribute("data-tab")); }); });
+$("#adm [data-goto]").forEach(function(b){ b.addEventListener("click",function(){ switchTab(b.getAttribute("data-goto")); }); });
+
+/* ---------- Formulaire de contenu ---------- */
+var SCHEMA=[
+ {title:"Identité et référencement",hint:"Le logo, le nom de la marque et les informations affichées dans le navigateur et sur Google.",fields:[
+  {k:"brand.mark",label:"Sigle du logo",tip:"2 ou 3 lettres, ex. ID",max:3},
+  {k:"brand.name",label:"Nom de la marque"},
+  {k:"brand.sub",label:"Sous-titre du logo",wide:true},
+  {k:"meta.title",label:"Titre dans l'onglet du navigateur",wide:true},
+  {k:"meta.description",label:"Description pour Google et les partages",type:"textarea",wide:true}
+ ]},
+ {title:"Accueil — haut de page",hint:"Le grand titre, le texte de présentation, les boutons et les chiffres clés.",fields:[
+  {k:"hero.pill",label:"Étiquette au-dessus du titre",wide:true},
+  {k:"hero.title1",label:"Titre principal — début",wide:true},
+  {k:"hero.title2",label:"Titre principal — partie en couleur"},
+  {k:"hero.title3",label:"Titre principal — fin (ponctuation)"},
+  {k:"hero.lead",label:"Texte de présentation",type:"textarea",wide:true},
+  {k:"hero.cta1",label:"Bouton principal"},
+  {k:"hero.cta2",label:"Bouton secondaire"},
+  {k:"hero.stat1.value",label:"Chiffre clé 1"},{k:"hero.stat1.label",label:"Légende du chiffre 1"},
+  {k:"hero.stat2.value",label:"Chiffre clé 2"},{k:"hero.stat2.label",label:"Légende du chiffre 2"},
+  {k:"hero.stat3.value",label:"Chiffre clé 3"},{k:"hero.stat3.label",label:"Légende du chiffre 3"},
+  {k:"hero.badge",label:"Petit badge de la carte « code »",wide:true}
+ ]},
+ {title:"Section « Ce que je fais »",hint:"Les trois pôles de votre activité.",fields:[
+  {k:"services.kicker",label:"Petit titre au-dessus"},
+  {k:"services.title",label:"Titre de la section"},
+  {k:"services.lead",label:"Texte d'introduction",type:"textarea",wide:true},
+  {k:"services.i0.icon",label:"Pôle 1 — icône (emoji)"},{k:"services.i0.title",label:"Pôle 1 — titre"},{k:"services.i0.text",label:"Pôle 1 — description",type:"textarea",wide:true},
+  {k:"services.i1.icon",label:"Pôle 2 — icône (emoji)"},{k:"services.i1.title",label:"Pôle 2 — titre"},{k:"services.i1.text",label:"Pôle 2 — description",type:"textarea",wide:true},
+  {k:"services.i2.icon",label:"Pôle 3 — icône (emoji)"},{k:"services.i2.title",label:"Pôle 3 — titre"},{k:"services.i2.text",label:"Pôle 3 — description",type:"textarea",wide:true}
+ ]},
+ {title:"Section « Mes applications »",hint:"Les titres autour de la grille. Pour modifier les applications elles-mêmes, ouvrez l'onglet Applications.",fields:[
+  {k:"apps.kicker",label:"Petit titre au-dessus"},
+  {k:"apps.title",label:"Titre de la section"},
+  {k:"apps.lead",label:"Texte d'introduction",type:"textarea",wide:true}
+ ]},
+ {title:"Section « Mon approche »",hint:"Les trois principes affichés sous vos applications.",fields:[
+  {k:"approach.kicker",label:"Petit titre au-dessus"},
+  {k:"approach.title",label:"Titre de la section"},
+  {k:"approach.i0.num",label:"Principe 1 — numéro"},{k:"approach.i0.title",label:"Principe 1 — titre"},{k:"approach.i0.text",label:"Principe 1 — texte",type:"textarea",wide:true},
+  {k:"approach.i1.num",label:"Principe 2 — numéro"},{k:"approach.i1.title",label:"Principe 2 — titre"},{k:"approach.i1.text",label:"Principe 2 — texte",type:"textarea",wide:true},
+  {k:"approach.i2.num",label:"Principe 3 — numéro"},{k:"approach.i2.title",label:"Principe 3 — titre"},{k:"approach.i2.text",label:"Principe 3 — texte",type:"textarea",wide:true}
+ ]},
+ {title:"Contact",hint:"Le bandeau de contact et les liens vers votre e-mail et GitHub.",fields:[
+  {k:"contact.title",label:"Titre du bandeau",wide:true},
+  {k:"contact.text",label:"Texte du bandeau",type:"textarea",wide:true},
+  {k:"contact.email",label:"Adresse e-mail",type:"email"},{k:"contact.emailLabel",label:"Texte du bouton e-mail"},
+  {k:"contact.githubUrl",label:"Adresse de votre profil GitHub",type:"url",wide:true},
+  {k:"contact.githubLabel",label:"Texte du bouton GitHub"}
+ ]},
+ {title:"Pied de page",hint:"La petite ligne tout en bas du site.",fields:[
+  {k:"footer.tagline",label:"Texte du pied de page",wide:true},
+  {k:"footer.githubLabel",label:"Texte du lien GitHub en bas",wide:true}
+ ]}
+];
+function buildContentForms(){
+  var host=document.getElementById("admContentForms"); if(!host)return; host.textContent="";
+  SCHEMA.forEach(function(group){
+    var card=el("div","adm-card"); card.appendChild(el("h2",null,group.title)); if(group.hint)card.appendChild(el("p","adm-hint",group.hint));
+    var grid=el("div","adm-grid2");
+    group.fields.forEach(function(f){
+      var wrap=el("div","adm-field"+(f.wide?" wide":"")); var id="fld_"+f.k.replace(/[^a-z0-9]/gi,"_");
+      var lab=el("label",null,f.label); lab.setAttribute("for",id); if(f.tip){ var tip=el("span","adm-tip"," — "+f.tip); lab.appendChild(tip); }
+      var inp=f.type==="textarea"?document.createElement("textarea"):document.createElement("input");
+      if(f.type!=="textarea")inp.type=f.type||"text";
+      inp.id=id; inp.value=model.content[f.k]||"";
+      if(f.max)inp.maxLength=f.max;
+      inp.addEventListener("input",function(){ model.content[f.k]=inp.value; onModelChange(); });
+      wrap.appendChild(lab); wrap.appendChild(inp); grid.appendChild(wrap);
+    });
+    card.appendChild(grid); host.appendChild(card);
+  });
+}
+
+/* ---------- Éditeur des applications ---------- */
+var CATS=[["ia","IA & vision"],["edu","Éducation"],["pro","Outils"]];
+function appField(label,tag,val,cls,type){
+  var wrap=el("div","adm-field"+(cls?" "+cls:"")); wrap.appendChild(el("label",null,label));
+  var inp=tag==="textarea"?document.createElement("textarea"):document.createElement("input");
+  if(tag!=="textarea")inp.type=type||"text"; inp.value=val||""; wrap.appendChild(inp); return {wrap:wrap,inp:inp};
+}
+function renderAppsEditor(){
+  var list=document.getElementById("admAppsList"); if(!list)return; list.textContent="";
+  var count=document.getElementById("admAppsCount"); if(count)count.textContent=String(model.apps.length);
+  if(!model.apps.length){ list.appendChild(el("div","adm-empty","Aucune application pour le moment. Cliquez sur « ＋ Ajouter une application » pour en créer une.")); return; }
+  model.apps.forEach(function(app,index){
+    var card=el("div","adm-app");
+    var head=el("div","adm-app-head"); head.appendChild(el("div","adm-app-num",String(index+1)));
+    var titleEl=el("div","adm-app-title",app.title||"Nouvelle application"); head.appendChild(titleEl);
+    var tools=el("div","adm-app-tools");
+    var up=el("button","adm-iconbtn","↑"); up.type="button"; up.title="Monter"; up.disabled=index===0; up.addEventListener("click",function(){ if(index===0)return; var x=model.apps.splice(index,1)[0]; model.apps.splice(index-1,0,x); onModelChange(); renderAppsEditor(); });
+    var down=el("button","adm-iconbtn","↓"); down.type="button"; down.title="Descendre"; down.disabled=index===model.apps.length-1; down.addEventListener("click",function(){ if(index===model.apps.length-1)return; var x=model.apps.splice(index,1)[0]; model.apps.splice(index+1,0,x); onModelChange(); renderAppsEditor(); });
+    var del=el("button","adm-iconbtn del","🗑"); del.type="button"; del.title="Supprimer"; del.addEventListener("click",function(){ if(confirm("Supprimer l'application « "+(app.title||"sans titre")+" » du site ?")){ model.apps.splice(index,1); onModelChange(); renderAppsEditor(); refreshDashStatus(); } });
+    tools.appendChild(up); tools.appendChild(down); tools.appendChild(del); head.appendChild(tools); card.appendChild(head);
+    var grid=el("div","adm-grid2");
+    var fIcon=appField("Icône (emoji)","input",app.icon,"", "text"); fIcon.inp.maxLength=6; fIcon.inp.style.maxWidth="110px"; fIcon.inp.addEventListener("input",function(){app.icon=fIcon.inp.value; onModelChange();}); grid.appendChild(fIcon.wrap);
+    var fCatWrap=el("div","adm-field"); fCatWrap.appendChild(el("label",null,"Catégorie")); var sel=document.createElement("select"); CATS.forEach(function(c){var o=document.createElement("option"); o.value=c[0]; o.textContent=c[1]; if(app.cat===c[0])o.selected=true; sel.appendChild(o);}); sel.addEventListener("change",function(){app.cat=sel.value; onModelChange();}); fCatWrap.appendChild(sel); grid.appendChild(fCatWrap);
+    var fTag=appField("Étiquette (petit texte)","input",app.tag); fTag.inp.addEventListener("input",function(){app.tag=fTag.inp.value; onModelChange();}); grid.appendChild(fTag.wrap);
+    var fTitle=appField("Nom de l'application","input",app.title,"full"); fTitle.inp.addEventListener("input",function(){app.title=fTitle.inp.value; titleEl.textContent=app.title||"Nouvelle application"; onModelChange();}); grid.appendChild(fTitle.wrap);
+    var fDesc=appField("Description","textarea",app.desc,"full"); fDesc.inp.rows=2; fDesc.inp.addEventListener("input",function(){app.desc=fDesc.inp.value; onModelChange();}); grid.appendChild(fDesc.wrap);
+    var fUrl=appField("Adresse de l'application (URL)","input",app.url,"full","url"); fUrl.inp.placeholder="https://issatenor2023-ui.github.io/…"; fUrl.inp.addEventListener("input",function(){app.url=fUrl.inp.value; onModelChange();}); grid.appendChild(fUrl.wrap);
+    card.appendChild(grid); list.appendChild(card);
+  });
+}
+document.getElementById("admAddApp").addEventListener("click",function(){
+  model.apps.push({id:"app-"+Date.now(),cat:"ia",icon:"✨",tag:"Nouvelle application",title:"Nouvelle application",desc:"Décrivez ici cette application en une ou deux phrases.",url:"https://issatenor2023-ui.github.io/"});
+  onModelChange(); renderAppsEditor(); refreshDashStatus();
+  var list=document.getElementById("admAppsList"); if(list&&list.lastElementChild)list.lastElementChild.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* ---------- Jeton GitHub et publication ---------- */
+function getToken(){try{return localStorage.getItem(TOKEN_KEY)||"";}catch(e){return "";}}
+function updateTokenUI(){
+  var t=getToken(), box=document.getElementById("admTokenStatus"); if(box){ box.className="adm-note "+(t?"ok":"warn"); box.textContent=t?("Jeton GitHub enregistré dans ce navigateur ("+"••••"+t.slice(-4)+"). Vous pouvez publier."):"Aucun jeton enregistré : la publication automatique n'est pas encore configurée. Le brouillon et l'aperçu fonctionnent quand même."; }
+  var inp=document.getElementById("admToken"); if(inp){ inp.value=""; inp.placeholder=t?"Jeton enregistré — laissez vide pour le conserver":"github_pat_… ou ghp_…"; }
+  var st=document.getElementById("statToken"); if(st)st.textContent=t?"Connecté":"Absent";
+}
+document.getElementById("admSaveToken").addEventListener("click",function(){
+  var inp=document.getElementById("admToken"), t=(inp.value||"").trim();
+  if(!t){ notify("Collez d'abord votre jeton GitHub dans le champ.","bad"); return; }
+  if(!/^(github_pat_|ghp_|gho_|ghu_|ghs_|github_pat)/.test(t)){ if(!confirm("Ce texte ne ressemble pas à un jeton GitHub. L'enregistrer quand même ?"))return; }
+  try{ localStorage.setItem(TOKEN_KEY,t); }catch(e){ notify("Impossible d'enregistrer le jeton dans ce navigateur.","bad"); return; }
+  updateTokenUI(); refreshDashStatus(); notify("Jeton enregistré dans ce navigateur. Vous pouvez publier.","ok");
+});
+document.getElementById("admClearToken").addEventListener("click",function(){ if(!getToken()){notify("Aucun jeton enregistré.","info");return;} if(confirm("Supprimer le jeton GitHub de ce navigateur ?")){ try{localStorage.removeItem(TOKEN_KEY);}catch(e){} updateTokenUI(); refreshDashStatus(); notify("Jeton supprimé de ce navigateur.","info"); } });
+document.getElementById("admTestToken").addEventListener("click",function(){
+  var t=getToken(); if(!t){notify("Enregistrez d'abord un jeton GitHub.","bad");return;}
+  notify("Test du jeton en cours…","info");
+  fetch("https://api.github.com/user",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"}).then(function(r){ if(r.status===401)throw new Error("Jeton refusé (401). Il est peut-être expiré ou mal copié."); if(!r.ok)throw new Error("Réponse GitHub "+r.status); return r.json(); }).then(function(u){ notify("Jeton valide : connecté à GitHub en tant que "+(u.login||"?")+".","ok"); }).catch(function(e){ notify(e.message||"Impossible de tester le jeton.","bad"); });
+});
+function notify(msg,type){ var t=document.getElementById("admToast"); if(!t)return; t.textContent=msg; t.className="adm-toast show "+(type||"info"); clearTimeout(notify._t); notify._t=setTimeout(function(){t.className="adm-toast";},5200); }
+function utf8ToB64(str){var bytes=new TextEncoder().encode(str),bin="",chunk=0x8000;for(var i=0;i<bytes.length;i+=chunk){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));}return btoa(bin);}
+function b64ToUtf8(b64){var bin=atob(b64.replace(/\s/g,"")),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}
+function setButtonsBusy(busy){ $("#adm [data-publish]").forEach(function(b){ b.disabled=busy; b.style.opacity=busy?"0.55":""; }); }
+function refreshDashStatus(){
+  var t=getToken(), ds=document.getElementById("admDashStatus"); if(ds){ if(!t){ds.className="adm-note warn";ds.textContent="Jeton GitHub non configuré : allez dans Réglages pour relier la publication.";} else if(draftExists){ds.className="adm-note warn";ds.textContent="Modifications en brouillon prêtes à publier. Cliquez sur « Publier ».";} else {ds.className="adm-note ok";ds.textContent="Tout est à jour. Vous pouvez modifier le contenu ou gérer les applications.";} }
+  updateStateUI();
+}
+function renderLastPub(){
+  var box=document.getElementById("admLastPub"); if(!box)return;
+  var lp=null; try{lp=JSON.parse(localStorage.getItem(LASTPUB_KEY)||"null");}catch(e){}
+  if(lp&&lp.at){ var d=new Date(lp.at); box.className="adm-note ok"; box.textContent="Dernière publication depuis ce panneau : "+d.toLocaleString("fr-FR")+(lp.sha?" · commit "+String(lp.sha).slice(0,7):"")+(lp.url?" — voir sur GitHub : "+lp.url:""); }
+  else{ box.className="adm-note"; box.textContent="Aucune publication effectuée depuis ce panneau pour le moment."; }
+}
+function publishSite(){
+  var token=getToken();
+  if(!token){ notify("Ajoutez d'abord votre jeton GitHub dans l'onglet Réglages.","bad"); switchTab("settings"); return; }
+  if(!model.apps.length){ notify("Ajoutez au moins une application avant de publier.","bad"); switchTab("apps"); return; }
+  for(var i=0;i<model.apps.length;i++){ var a=model.apps[i]; if(!(a.title||"").trim()){ notify("L'application n°"+(i+1)+" n'a pas de nom.","bad"); switchTab("apps"); return; } if(cleanUrl(a.url)==="#"){ notify("L'adresse de l'application « "+a.title+" » est invalide. Elle doit commencer par https://","bad"); switchTab("apps"); return; } }
+  setButtonsBusy(true); var ss=document.getElementById("admSettingsStatus"); if(ss){ss.className="adm-note";ss.textContent="Publication en cours vers GitHub…";}
+  notify("Publication en cours…","info");
+  var api="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FILE;
+  var headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  fetch(api+"?ref="+encodeURIComponent(BRANCH),{headers:headers,cache:"no-store"}).then(function(r){
+    if(r.status===401)throw new Error("Jeton refusé (401). Vérifiez qu'il est valide et non expiré.");
+    if(r.status===403)throw new Error("Accès refusé (403). Le jeton doit avoir la permission Contents : Read and write sur le dépôt "+OWNER+"/"+REPO+".");
+    if(r.status===404)throw new Error("Dépôt ou fichier introuvable (404). Vérifiez l'accès du jeton au dépôt.");
+    if(!r.ok)throw new Error("Erreur GitHub "+r.status+" lors de la lecture du fichier.");
+    return r.json();
+  }).then(function(meta){
+    if(!meta||!meta.sha||!meta.content)throw new Error("Réponse GitHub inattendue.");
+    var current=b64ToUtf8(meta.content);
+    var json=JSON.stringify({version:2,content:model.content,apps:model.apps}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+    var re=/<script type="application\/json" id="idrissadev-content">[\s\S]*?<\/script>/;
+    if(!re.test(current))throw new Error("Le fichier index.html du dépôt ne contient pas le modèle éditable. Publiez d'abord la version livrée par Twin.");
+    var newHtml=current.replace(re,'<script type="application/json" id="idrissadev-content">'+json+"<"+"/script>");
+    return fetch(api,{method:"PUT",headers:Object.assign({},headers,{"Content-Type":"application/json"}),body:JSON.stringify({message:"Mise à jour du site depuis le panneau d'administration",content:utf8ToB64(newHtml),sha:meta.sha,branch:BRANCH})});
+  }).then(function(r){
+    if(r.status===409)throw new Error("Le fichier a été modifié ailleurs entre-temps. Rechargez la page et réessayez.");
+    if(r.status===401)throw new Error("Jeton refusé (401) au moment d'écrire.");
+    if(r.status===403)throw new Error("Écriture refusée (403). Le jeton doit avoir Contents : Read and write.");
+    if(!r.ok)return r.json().catch(function(){return {};}).then(function(e){throw new Error(e.message||("Erreur GitHub "+r.status+" lors de la publication."));});
+    return r.json();
+  }).then(function(out){
+    var sha=(out.commit&&out.commit.sha)||"", url=(out.commit&&out.commit.html_url)||"";
+    baseModel=clone(model);
+    if(JSON.stringify(model)===JSON.stringify(baseModel)){draftExists=false;}
+    var jsonClean=JSON.stringify({version:2,content:model.content,apps:model.apps}).replace(/</g,"\\u003c");
+    var embed=document.getElementById("idrissadev-content"); if(embed)embed.textContent=jsonClean;
+    try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(Object.assign({},model,{_savedAt:draftTime||""}))); localStorage.setItem(LASTPUB_KEY,JSON.stringify({at:new Date().toISOString(),sha:sha,url:url})); }catch(e){}
+    updateStateUI(); refreshDashStatus(); renderLastPub(); renderAppsEditor();
+    if(ss){ss.className="adm-note ok";ss.textContent="Publication réussie ! GitHub Pages met le site à jour dans 1 à 2 minutes environ.";}
+    notify("Publié sur le site ! Mise à jour visible dans 1 à 2 minutes.","ok");
+  }).catch(function(e){
+    if(ss){ss.className="adm-note bad";ss.textContent=e.message||"La publication a échoué.";}
+    notify(e.message||"La publication a échoué.","bad");
+  }).then(function(){ setButtonsBusy(false); });
+}
+$("#adm [data-publish]").forEach(function(b){ b.addEventListener("click",publishSite); });
+document.getElementById("admReset").addEventListener("click",function(){
+  if(!draftExists){notify("Aucune modification non publiée à annuler.","info");return;}
+  if(!confirm("Annuler toutes les modifications non publiées et revenir à la version publiée du site ?"))return;
+  try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+  var live=clone(baseModel); model=live; draftExists=false; draftTime="";
+  buildContentForms(); renderAppsEditor(); applyModel(); updateStateUI(); refreshDashStatus(); updateTokenUI(); renderLastPub(); notify("Modifications annulées : retour à la version publiée.","info");
+});
+function buildStandaloneHtml(){
+  var cloneDoc=document.documentElement.cloneNode(true);
+  // Retire l'état runtime du panneau et réinjecte le modèle à jour
+  var admClone=cloneDoc.querySelector("#adm"); if(admClone){admClone.classList.remove("open","login"); admClone.setAttribute("aria-hidden","true");}
+  var bodyClone=cloneDoc.querySelector("body"); if(bodyClone)bodyClone.classList.remove("adm-open");
+  var embed=cloneDoc.querySelector("#idrissadev-content"); if(embed)embed.textContent=JSON.stringify({version:2,content:model.content,apps:model.apps}).replace(/</g,"\\u003c");
+  // Remet la grille d'applications dans l'ordre du modèle
+  var grid=cloneDoc.querySelector("#grid");
+  if(grid){ grid.innerHTML=""; model.apps.forEach(function(app){var a=document.createElement("a"); a.className="card"; a.setAttribute("data-cat",app.cat||"pro"); var u=cleanUrl(app.url); a.setAttribute("href",u); a.setAttribute("target","_blank"); a.setAttribute("rel","noopener"); var top=document.createElement("div"); top.className="top"; var ic=document.createElement("div"); ic.className="appic"; ic.textContent=app.icon||"✨"; var tg=document.createElement("span"); tg.className="tag"; tg.textContent=app.tag||""; top.appendChild(ic); top.appendChild(tg); a.appendChild(top); var h=document.createElement("h3"); h.textContent=app.title||""; a.appendChild(h); var p=document.createElement("p"); p.textContent=app.desc||""; a.appendChild(p); var go=document.createElement("span"); go.className="go"; go.textContent="Ouvrir "; var ar=document.createElement("span"); ar.textContent="→"; go.appendChild(ar); a.appendChild(go); grid.appendChild(a);}); }
+  // Le titre et les champs du site sont déjà à jour dans le DOM vivant
+  var html="<!DOCTYPE html>\n"+cloneDoc.outerHTML;
+  return html;
+}
+document.getElementById("admDownload").addEventListener("click",function(){
+  try{
+    var html=buildStandaloneHtml();
+    var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="index.html"; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+    notify("Fichier index.html téléchargé avec vos modifications.","ok");
+  }catch(e){ notify("Téléchargement impossible : "+(e.message||e),"bad"); }
+});
+
+/* ---------- Démarrage ---------- */
+buildContentForms(); renderAppsEditor(); applyModel(); updateStateUI(); updateTokenUI(); renderLastPub();
+(function(){
+  var p=new URLSearchParams(location.search); var want=p.get("admin")==="1"||location.hash==="#admin";
+  if(want){
+    var authed=false; try{authed=sessionStorage.getItem(SESSION_KEY)==="1";}catch(e){}
+    if(authed) openAdmin(); else openLogin();
+  }
 })();
+})();
+
 </script>
 </body>
 </html>
