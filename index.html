@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05080f">
 <title>IDRISSA DEV — Développeur d'applications web & mobiles</title>
-<meta name="description" content="Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction, sécurité.">
+<meta name="description" content="Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction.">
 <meta property="og:title" content="IDRISSA DEV — Développeur d'applications">
 <meta property="og:description" content="IA locale, outils éducatifs et applications utiles, qui tournent directement dans le navigateur ou sur Android.">
 <meta property="og:type" content="website">
@@ -270,6 +270,10 @@ body.adm-open{overflow:hidden}
 /* Corrections de police (heritage) */
 .adm-btn,.adm-nav button,.adm-top h1,.adm-title,.adm-card>h2,.adm-welcome h2,.adm-login-card h2,.adm-field input,.adm-field textarea,.adm-field select,.adm-login-card input{font-family:inherit}
 
+.adm-app.is-hidden{border-style:dashed;background:#fbfbfb}
+.adm-app.is-hidden .adm-app-title{color:#646970}
+.adm-app-badge{display:inline-block;background:#fcf0f1;color:#b32d2e;border:1px solid #d63638;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 8px}
+
 </style>
 </head>
 <body>
@@ -297,14 +301,14 @@ body.adm-open{overflow:hidden}
       <div>
         <span class="pill"><i></i>Développeur d'applications web &amp; mobiles</span>
         <h1>Je transforme des idées en <span class="grad">applications utiles</span>.</h1>
-        <p class="lead">Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion, traduction et sécurité. Simples, rapides, pensées pour être utiles au quotidien.</p>
+        <p class="lead">Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion et traduction. Simples, rapides, pensées pour être utiles au quotidien.</p>
         <div class="cta">
           <a class="btn primary" href="#apps">Découvrir mes applications <span aria-hidden="true">→</span></a>
           <a class="btn ghost" href="https://github.com/issatenor2023-ui" target="_blank" rel="noopener">Voir mon GitHub</a>
         </div>
         <div class="stats">
           <div class="stat"><b><em>30+</em></b><span>projets publiés</span></div>
-          <div class="stat"><b><em>15+</em></b><span>applications en ligne</span></div>
+          <div class="stat"><b><em>8</em></b><span>applications en ligne</span></div>
           <div class="stat"><b><em>100 %</em></b><span>dans le navigateur</span></div>
         </div>
       </div>
@@ -337,8 +341,8 @@ body.adm-open{overflow:hidden}
       <div class="pillars">
         <div class="pillar">
           <div class="ic">🤖</div>
-          <h3>IA locale &amp; vision</h3>
-          <p>Détection de visages, d'objets ou de postes par caméra, reconnaissance de plaques, comptage — le traitement reste dans l'appareil.</p>
+          <h3>IA locale &amp; utile</h3>
+          <p>Assistants de chat, génération de quiz et outils intelligents qui tournent dans le navigateur, avec des modèles ouverts.</p>
         </div>
         <div class="pillar">
           <div class="ic">🎓</div>
@@ -373,41 +377,6 @@ body.adm-open{overflow:hidden}
           <div class="top"><div class="appic">🧠</div><span class="tag">IA · Chat</span></div>
           <h3>Nimba Nemotron</h3>
           <p>Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.</p>
-          <span class="go">Ouvrir <span>→</span></span>
-        </a>
-
-        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/nimba-face/" target="_blank" rel="noopener">
-          <div class="top"><div class="appic">🙂</div><span class="tag">Reconnaissance</span></div>
-          <h3>Nimba Face</h3>
-          <p>Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.</p>
-          <span class="go">Ouvrir <span>→</span></span>
-        </a>
-
-        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/sentinelle-poste/" target="_blank" rel="noopener">
-          <div class="top"><div class="appic">🛡️</div><span class="tag">Surveillance</span></div>
-          <h3>Sentinelle Poste</h3>
-          <p>Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.</p>
-          <span class="go">Ouvrir <span>→</span></span>
-        </a>
-
-        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/santigui-v2/" target="_blank" rel="noopener">
-          <div class="top"><div class="appic">👁️</div><span class="tag">Détection d'objets</span></div>
-          <h3>Santigui V2</h3>
-          <p>Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.</p>
-          <span class="go">Ouvrir <span>→</span></span>
-        </a>
-
-        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/count-vision-ai/" target="_blank" rel="noopener">
-          <div class="top"><div class="appic">🔢</div><span class="tag">Comptage</span></div>
-          <h3>Count Vision AI</h3>
-          <p>Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.</p>
-          <span class="go">Ouvrir <span>→</span></span>
-        </a>
-
-        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/lecteur-plaques/" target="_blank" rel="noopener">
-          <div class="top"><div class="appic">🚗</div><span class="tag">Plaques</span></div>
-          <h3>Lecteur de plaques</h3>
-          <p>Lit les plaques d'immatriculation par la caméra, en français, anglais et russe.</p>
           <span class="go">Ouvrir <span>→</span></span>
         </a>
 
@@ -453,24 +422,10 @@ body.adm-open{overflow:hidden}
           <span class="go">Ouvrir <span>→</span></span>
         </a>
 
-        <a class="card" data-cat="pro" href="https://issatenor2023-ui.github.io/qr-pass/" target="_blank" rel="noopener">
-          <div class="top"><div class="appic">🎫</div><span class="tag">Accès</span></div>
-          <h3>QR Pass</h3>
-          <p>Génération de badges QR, lecture par caméra, vérification et journal des entrées et sorties.</p>
-          <span class="go">Ouvrir <span>→</span></span>
-        </a>
-
         <a class="card" data-cat="pro" href="https://issatenor2023-ui.github.io/nimba-browser/" target="_blank" rel="noopener">
           <div class="top"><div class="appic">🧭</div><span class="tag">Navigation</span></div>
           <h3>Nimba Browser</h3>
           <p>Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.</p>
-          <span class="go">Ouvrir <span>→</span></span>
-        </a>
-
-        <a class="card" data-cat="pro" href="https://issatenor2023-ui.github.io/allo-police/" target="_blank" rel="noopener">
-          <div class="top"><div class="appic">🚨</div><span class="tag">Urgence</span></div>
-          <h3>Allo Police</h3>
-          <p>Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.</p>
           <span class="go">Ouvrir <span>→</span></span>
         </a>
 
@@ -610,7 +565,7 @@ body.adm-open{overflow:hidden}
             <p class="adm-sub">Ajoutez, modifiez, réorganisez ou supprimez les applications affichées dans le portefeuille du site.</p>
             <div class="adm-actions" style="margin-bottom:16px">
               <button type="button" class="adm-btn ghost" id="admAddApp">＋ Ajouter une application</button>
-              <span style="color:#646970;font-size:12.5px"><b id="admAppsCount">15</b> application(s) affichée(s)</span>
+              <span style="color:#646970;font-size:12.5px"><b id="admAppsCount">15</b> application(s) enregistrée(s) — <b id="admAppsVisibleCount">8</b> visible(s) sur le site</span>
             </div>
             <div id="admAppsList"></div>
             <div class="adm-savebar">
@@ -677,7 +632,7 @@ body.adm-open{overflow:hidden}
   <div class="adm-toast" id="admToast"></div>
 </div>
 
-<script type="application/json" id="idrissadev-content">{"version":2,"content":{"brand.mark":"ID","brand.name":"IDRISSA DEV","brand.sub":"DÉVELOPPEUR D'APPLICATIONS","meta.title":"IDRISSA DEV — Développeur d'applications web & mobiles","meta.description":"Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction, sécurité.","hero.pill":"Développeur d'applications web & mobiles","hero.title1":"Je transforme des idées en ","hero.title2":"applications utiles","hero.title3":".","hero.lead":"Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion, traduction et sécurité. Simples, rapides, pensées pour être utiles au quotidien.","hero.cta1":"Découvrir mes applications","hero.cta2":"Voir mon GitHub","hero.stat1.value":"30+","hero.stat1.label":"projets publiés","hero.stat2.value":"15+","hero.stat2.label":"applications en ligne","hero.stat3.value":"100 %","hero.stat3.label":"dans le navigateur","hero.badge":"Applications dispos. en APK","services.kicker":"Ce que je fais","services.title":"Des applications qui règlent de vrais problèmes.","services.lead":"De l'idée jusqu'à l'application installée sur votre téléphone, en passant par la mise en ligne.","services.i0.icon":"🤖","services.i0.title":"IA locale & vision","services.i0.text":"Détection de visages, d'objets ou de postes par caméra, reconnaissance de plaques, comptage — le traitement reste dans l'appareil.","services.i1.icon":"🎓","services.i1.title":"Éducation & gestion","services.i1.text":"Générateurs de QCM, quiz de formation, gestion scolaire, bibliothèque numérique, outils d'étude et de révision.","services.i2.icon":"📱","services.i2.title":"Web & Android","services.i2.text":"Sites et applications installables (PWA, APK), traduction et sous-titres en direct, assistants IA et outils métiers.","apps.kicker":"Portefeuille","apps.title":"Mes applications","apps.lead":"Choisissez une catégorie. Chaque application s'ouvre directement dans votre navigateur.","approach.kicker":"Mon approche","approach.title":"Trois principes dans chaque projet.","approach.i0.num":"01","approach.i0.title":"Hors ligne d'abord","approach.i0.text":"Quand c'est possible, tout fonctionne sans connexion et les données restent sur l'appareil.","approach.i1.num":"02","approach.i1.title":"Simple et utile","approach.i1.text":"Une interface claire, en français, qui va droit au but sans compétence technique.","approach.i2.num":"03","approach.i2.title":"Sécurisé par défaut","approach.i2.text":"Pas de comptes inutiles, pas de données envoyées à des tiers, des permissions réduites au minimum.","contact.title":"Un projet, une idée, une application ?","contact.text":"Écrivez-moi ou retrouvez tout mon code sur GitHub. Je réponds avec plaisir.","contact.email":"issatenor2023@gmail.com","contact.emailLabel":"✉️ Me contacter","contact.githubUrl":"https://github.com/issatenor2023-ui","contact.githubLabel":"GitHub","footer.tagline":"Développeur d'applications web & mobiles.","footer.githubLabel":"github.com/issatenor2023-ui"},"apps":[{"id":"app-nimba-nemotron","cat":"ia","icon":"🧠","tag":"IA · Chat","title":"Nimba Nemotron","desc":"Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.","url":"https://issatenor2023-ui.github.io/nimba-nemotron/"},{"id":"app-nimba-face","cat":"ia","icon":"🙂","tag":"Reconnaissance","title":"Nimba Face","desc":"Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.","url":"https://issatenor2023-ui.github.io/nimba-face/"},{"id":"app-sentinelle-poste","cat":"ia","icon":"🛡️","tag":"Surveillance","title":"Sentinelle Poste","desc":"Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.","url":"https://issatenor2023-ui.github.io/sentinelle-poste/"},{"id":"app-santigui-v2","cat":"ia","icon":"👁️","tag":"Détection d'objets","title":"Santigui V2","desc":"Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.","url":"https://issatenor2023-ui.github.io/santigui-v2/"},{"id":"app-count-vision-ai","cat":"ia","icon":"🔢","tag":"Comptage","title":"Count Vision AI","desc":"Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.","url":"https://issatenor2023-ui.github.io/count-vision-ai/"},{"id":"app-lecteur-plaques","cat":"ia","icon":"🚗","tag":"Plaques","title":"Lecteur de plaques","desc":"Lit les plaques d'immatriculation par la caméra, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/lecteur-plaques/"},{"id":"app-nimba-quiz","cat":"edu","icon":"📝","tag":"QCM","title":"Nimba Quiz","desc":"Génère des QCM à partir d'un PDF et produit un quiz interactif hors ligne, à partager avec les élèves.","url":"https://issatenor2023-ui.github.io/nimba-quiz/"},{"id":"app-quiz-enppc","cat":"edu","icon":"⚖️","tag":"Formation","title":"Quiz ENPPC","desc":"Quiz de formation sur la procédure pénale et le droit pénal guinéens, avec espace formateur.","url":"https://issatenor2023-ui.github.io/quiz-enppc/"},{"id":"app-ecc-app","cat":"edu","icon":"📚","tag":"Compétences","title":"Nimba ECC","desc":"Catalogue interactif des compétences, des agents et des commandes, pensé comme un référentiel vivant.","url":"https://issatenor2023-ui.github.io/ecc-app/"},{"id":"app-nimba-cicada","cat":"pro","icon":"🎙️","tag":"Traduction","title":"Nimba Traduction","desc":"Sous-titres bilingues en direct, traduction, interprète et notes de réunion, directement dans le navigateur.","url":"https://issatenor2023-ui.github.io/nimba-cicada/"},{"id":"app-nimba-ceo-cto","cat":"pro","icon":"🏢","tag":"Entreprise IA","title":"Nimba CEO CTO","desc":"L'entreprise pilotée par IA : organigramme CEO → CTO, objectifs, tâches et discussion avec vos agents.","url":"https://issatenor2023-ui.github.io/nimba-ceo-cto/"},{"id":"app-nimba-design","cat":"pro","icon":"🎨","tag":"Création","title":"Nimba Design","desc":"Retouche photo avec détourage, montage vidéo avec incrustation, diaporama et export PowerPoint.","url":"https://issatenor2023-ui.github.io/nimba-design/"},{"id":"app-qr-pass","cat":"pro","icon":"🎫","tag":"Accès","title":"QR Pass","desc":"Génération de badges QR, lecture par caméra, vérification et journal des entrées et sorties.","url":"https://issatenor2023-ui.github.io/qr-pass/"},{"id":"app-nimba-browser","cat":"pro","icon":"🧭","tag":"Navigation","title":"Nimba Browser","desc":"Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/nimba-browser/"},{"id":"app-allo-police","cat":"pro","icon":"🚨","tag":"Urgence","title":"Allo Police","desc":"Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.","url":"https://issatenor2023-ui.github.io/allo-police/"}]}</script>
+<script type="application/json" id="idrissadev-content">{"version":2,"content":{"brand.mark":"ID","brand.name":"IDRISSA DEV","brand.sub":"DÉVELOPPEUR D'APPLICATIONS","meta.title":"IDRISSA DEV — Développeur d'applications web & mobiles","meta.description":"Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction.","hero.pill":"Développeur d'applications web & mobiles","hero.title1":"Je transforme des idées en ","hero.title2":"applications utiles","hero.title3":".","hero.lead":"Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion et traduction. Simples, rapides, pensées pour être utiles au quotidien.","hero.cta1":"Découvrir mes applications","hero.cta2":"Voir mon GitHub","hero.stat1.value":"30+","hero.stat1.label":"projets publiés","hero.stat2.value":"8","hero.stat2.label":"applications en ligne","hero.stat3.value":"100 %","hero.stat3.label":"dans le navigateur","hero.badge":"Applications dispos. en APK","services.kicker":"Ce que je fais","services.title":"Des applications qui règlent de vrais problèmes.","services.lead":"De l'idée jusqu'à l'application installée sur votre téléphone, en passant par la mise en ligne.","services.i0.icon":"🤖","services.i0.title":"IA locale & utile","services.i0.text":"Assistants de chat, génération de quiz et outils intelligents qui tournent dans le navigateur, avec des modèles ouverts.","services.i1.icon":"🎓","services.i1.title":"Éducation & gestion","services.i1.text":"Générateurs de QCM, quiz de formation, gestion scolaire, bibliothèque numérique, outils d'étude et de révision.","services.i2.icon":"📱","services.i2.title":"Web & Android","services.i2.text":"Sites et applications installables (PWA, APK), traduction et sous-titres en direct, assistants IA et outils métiers.","apps.kicker":"Portefeuille","apps.title":"Mes applications","apps.lead":"Choisissez une catégorie. Chaque application s'ouvre directement dans votre navigateur.","approach.kicker":"Mon approche","approach.title":"Trois principes dans chaque projet.","approach.i0.num":"01","approach.i0.title":"Hors ligne d'abord","approach.i0.text":"Quand c'est possible, tout fonctionne sans connexion et les données restent sur l'appareil.","approach.i1.num":"02","approach.i1.title":"Simple et utile","approach.i1.text":"Une interface claire, en français, qui va droit au but sans compétence technique.","approach.i2.num":"03","approach.i2.title":"Sécurisé par défaut","approach.i2.text":"Pas de comptes inutiles, pas de données envoyées à des tiers, des permissions réduites au minimum.","contact.title":"Un projet, une idée, une application ?","contact.text":"Écrivez-moi ou retrouvez tout mon code sur GitHub. Je réponds avec plaisir.","contact.email":"issatenor2023@gmail.com","contact.emailLabel":"✉️ Me contacter","contact.githubUrl":"https://github.com/issatenor2023-ui","contact.githubLabel":"GitHub","footer.tagline":"Développeur d'applications web & mobiles.","footer.githubLabel":"github.com/issatenor2023-ui"},"apps":[{"id":"app-nimba-nemotron","cat":"ia","icon":"🧠","tag":"IA · Chat","title":"Nimba Nemotron","desc":"Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.","url":"https://issatenor2023-ui.github.io/nimba-nemotron/"},{"id":"app-nimba-face","cat":"ia","icon":"🙂","tag":"Reconnaissance","title":"Nimba Face","desc":"Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.","url":"https://issatenor2023-ui.github.io/nimba-face/","visible":false},{"id":"app-sentinelle-poste","cat":"ia","icon":"🛡️","tag":"Surveillance","title":"Sentinelle Poste","desc":"Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.","url":"https://issatenor2023-ui.github.io/sentinelle-poste/","visible":false},{"id":"app-santigui-v2","cat":"ia","icon":"👁️","tag":"Détection d'objets","title":"Santigui V2","desc":"Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.","url":"https://issatenor2023-ui.github.io/santigui-v2/","visible":false},{"id":"app-count-vision-ai","cat":"ia","icon":"🔢","tag":"Comptage","title":"Count Vision AI","desc":"Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.","url":"https://issatenor2023-ui.github.io/count-vision-ai/","visible":false},{"id":"app-lecteur-plaques","cat":"ia","icon":"🚗","tag":"Plaques","title":"Lecteur de plaques","desc":"Lit les plaques d'immatriculation par la caméra, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/lecteur-plaques/","visible":false},{"id":"app-nimba-quiz","cat":"edu","icon":"📝","tag":"QCM","title":"Nimba Quiz","desc":"Génère des QCM à partir d'un PDF et produit un quiz interactif hors ligne, à partager avec les élèves.","url":"https://issatenor2023-ui.github.io/nimba-quiz/"},{"id":"app-quiz-enppc","cat":"edu","icon":"⚖️","tag":"Formation","title":"Quiz ENPPC","desc":"Quiz de formation sur la procédure pénale et le droit pénal guinéens, avec espace formateur.","url":"https://issatenor2023-ui.github.io/quiz-enppc/"},{"id":"app-ecc-app","cat":"edu","icon":"📚","tag":"Compétences","title":"Nimba ECC","desc":"Catalogue interactif des compétences, des agents et des commandes, pensé comme un référentiel vivant.","url":"https://issatenor2023-ui.github.io/ecc-app/"},{"id":"app-nimba-cicada","cat":"pro","icon":"🎙️","tag":"Traduction","title":"Nimba Traduction","desc":"Sous-titres bilingues en direct, traduction, interprète et notes de réunion, directement dans le navigateur.","url":"https://issatenor2023-ui.github.io/nimba-cicada/"},{"id":"app-nimba-ceo-cto","cat":"pro","icon":"🏢","tag":"Entreprise IA","title":"Nimba CEO CTO","desc":"L'entreprise pilotée par IA : organigramme CEO → CTO, objectifs, tâches et discussion avec vos agents.","url":"https://issatenor2023-ui.github.io/nimba-ceo-cto/"},{"id":"app-nimba-design","cat":"pro","icon":"🎨","tag":"Création","title":"Nimba Design","desc":"Retouche photo avec détourage, montage vidéo avec incrustation, diaporama et export PowerPoint.","url":"https://issatenor2023-ui.github.io/nimba-design/"},{"id":"app-qr-pass","cat":"pro","icon":"🎫","tag":"Accès","title":"QR Pass","desc":"Génération de badges QR, lecture par caméra, vérification et journal des entrées et sorties.","url":"https://issatenor2023-ui.github.io/qr-pass/","visible":false},{"id":"app-nimba-browser","cat":"pro","icon":"🧭","tag":"Navigation","title":"Nimba Browser","desc":"Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/nimba-browser/"},{"id":"app-allo-police","cat":"pro","icon":"🚨","tag":"Urgence","title":"Allo Police","desc":"Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.","url":"https://issatenor2023-ui.github.io/allo-police/","visible":false}]}</script>
 <script>
 
 (function(){
@@ -770,7 +725,7 @@ function applyFilter(){
 function renderApps(){
   var grid=document.getElementById("grid"); if(!grid)return;
   grid.textContent="";
-  model.apps.forEach(function(app){
+  model.apps.filter(function(app){return app.visible!==false;}).forEach(function(app){
     var a=el("a","card"); a.setAttribute("data-cat",app.cat||"pro"); a.href=cleanUrl(app.url); a.target="_blank"; a.rel="noopener";
     var top=el("div","top"); top.appendChild(el("div","appic",app.icon||"✨")); top.appendChild(el("span","tag",app.tag||""));
     a.appendChild(top); a.appendChild(el("h3",null,app.title||"Nouvelle application")); a.appendChild(el("p",null,app.desc||""));
@@ -790,7 +745,10 @@ function updateStateUI(){
   $(".adm-state").forEach(function(x){ x.innerHTML=""; var b=el("b",null,draftExists?"● Brouillon non publié":"✓ À jour"); x.appendChild(b); x.appendChild(document.createTextNode(" — "+msg)); });
   var sd=document.getElementById("statDraft"); if(sd)sd.textContent=draftExists?"Brouillon":"À jour";
   var sf=document.getElementById("statFields"); if(sf)sf.textContent=String(Object.keys(model.content).length);
-  var sa=document.getElementById("statApps"); if(sa)sa.textContent=String(model.apps.length);
+  var visCount=model.apps.filter(function(a){return a.visible!==false;}).length;
+  var sa=document.getElementById("statApps"); if(sa)sa.textContent=String(visCount);
+  var ac=document.getElementById("admAppsCount"); if(ac)ac.textContent=String(model.apps.length);
+  var av=document.getElementById("admAppsVisibleCount"); if(av)av.textContent=String(visCount);
   var st=document.getElementById("statToken"); if(st)st.textContent=getToken()?"Connecté":"Absent";
 }
 function saveDraftNow(){
@@ -929,11 +887,13 @@ function appField(label,tag,val,cls,type){
 function renderAppsEditor(){
   var list=document.getElementById("admAppsList"); if(!list)return; list.textContent="";
   var count=document.getElementById("admAppsCount"); if(count)count.textContent=String(model.apps.length);
+  var visCountEl=document.getElementById("admAppsVisibleCount"); if(visCountEl)visCountEl.textContent=String(model.apps.filter(function(a){return a.visible!==false;}).length);
   if(!model.apps.length){ list.appendChild(el("div","adm-empty","Aucune application pour le moment. Cliquez sur « ＋ Ajouter une application » pour en créer une.")); return; }
   model.apps.forEach(function(app,index){
-    var card=el("div","adm-app");
+    var card=el("div","adm-app"+(app.visible===false?" is-hidden":""));
     var head=el("div","adm-app-head"); head.appendChild(el("div","adm-app-num",String(index+1)));
     var titleEl=el("div","adm-app-title",app.title||"Nouvelle application"); head.appendChild(titleEl);
+    var hidBadge=el("span","adm-app-badge","MASQUÉE"); hidBadge.style.display=app.visible===false?"inline-block":"none"; head.appendChild(hidBadge);
     var tools=el("div","adm-app-tools");
     var up=el("button","adm-iconbtn","↑"); up.type="button"; up.title="Monter"; up.disabled=index===0; up.addEventListener("click",function(){ if(index===0)return; var x=model.apps.splice(index,1)[0]; model.apps.splice(index-1,0,x); onModelChange(); renderAppsEditor(); });
     var down=el("button","adm-iconbtn","↓"); down.type="button"; down.title="Descendre"; down.disabled=index===model.apps.length-1; down.addEventListener("click",function(){ if(index===model.apps.length-1)return; var x=model.apps.splice(index,1)[0]; model.apps.splice(index+1,0,x); onModelChange(); renderAppsEditor(); });
@@ -942,6 +902,7 @@ function renderAppsEditor(){
     var grid=el("div","adm-grid2");
     var fIcon=appField("Icône (emoji)","input",app.icon,"", "text"); fIcon.inp.maxLength=6; fIcon.inp.style.maxWidth="110px"; fIcon.inp.addEventListener("input",function(){app.icon=fIcon.inp.value; onModelChange();}); grid.appendChild(fIcon.wrap);
     var fCatWrap=el("div","adm-field"); fCatWrap.appendChild(el("label",null,"Catégorie")); var sel=document.createElement("select"); CATS.forEach(function(c){var o=document.createElement("option"); o.value=c[0]; o.textContent=c[1]; if(app.cat===c[0])o.selected=true; sel.appendChild(o);}); sel.addEventListener("change",function(){app.cat=sel.value; onModelChange();}); fCatWrap.appendChild(sel); grid.appendChild(fCatWrap);
+    var fVisWrap=el("div","adm-field"); fVisWrap.appendChild(el("label",null,"Visibilité sur le site")); var visSel=document.createElement("select"); [["visible","Visible sur le site"],["hidden","Masquée du site"]].forEach(function(c){var o=document.createElement("option"); o.value=c[0]; o.textContent=c[1]; visSel.appendChild(o);}); visSel.value=app.visible===false?"hidden":"visible"; visSel.addEventListener("change",function(){ app.visible=visSel.value!=="hidden"; card.classList.toggle("is-hidden",!app.visible); hidBadge.style.display=app.visible?"none":"inline-block"; onModelChange(); refreshDashStatus(); }); fVisWrap.appendChild(visSel); grid.appendChild(fVisWrap);
     var fTag=appField("Étiquette (petit texte)","input",app.tag); fTag.inp.addEventListener("input",function(){app.tag=fTag.inp.value; onModelChange();}); grid.appendChild(fTag.wrap);
     var fTitle=appField("Nom de l'application","input",app.title,"full"); fTitle.inp.addEventListener("input",function(){app.title=fTitle.inp.value; titleEl.textContent=app.title||"Nouvelle application"; onModelChange();}); grid.appendChild(fTitle.wrap);
     var fDesc=appField("Description","textarea",app.desc,"full"); fDesc.inp.rows=2; fDesc.inp.addEventListener("input",function(){app.desc=fDesc.inp.value; onModelChange();}); grid.appendChild(fDesc.wrap);
@@ -950,7 +911,7 @@ function renderAppsEditor(){
   });
 }
 document.getElementById("admAddApp").addEventListener("click",function(){
-  model.apps.push({id:"app-"+Date.now(),cat:"ia",icon:"✨",tag:"Nouvelle application",title:"Nouvelle application",desc:"Décrivez ici cette application en une ou deux phrases.",url:"https://issatenor2023-ui.github.io/"});
+  model.apps.push({id:"app-"+Date.now(),cat:"ia",icon:"✨",tag:"Nouvelle application",title:"Nouvelle application",desc:"Décrivez ici cette application en une ou deux phrases.",url:"https://issatenor2023-ui.github.io/",visible:true});
   onModelChange(); renderAppsEditor(); refreshDashStatus();
   var list=document.getElementById("admAppsList"); if(list&&list.lastElementChild)list.lastElementChild.scrollIntoView({behavior:"smooth",block:"center"});
 });
@@ -992,8 +953,9 @@ function renderLastPub(){
 function publishSite(){
   var token=getToken();
   if(!token){ notify("Ajoutez d'abord votre jeton GitHub dans l'onglet Réglages.","bad"); switchTab("settings"); return; }
-  if(!model.apps.length){ notify("Ajoutez au moins une application avant de publier.","bad"); switchTab("apps"); return; }
-  for(var i=0;i<model.apps.length;i++){ var a=model.apps[i]; if(!(a.title||"").trim()){ notify("L'application n°"+(i+1)+" n'a pas de nom.","bad"); switchTab("apps"); return; } if(cleanUrl(a.url)==="#"){ notify("L'adresse de l'application « "+a.title+" » est invalide. Elle doit commencer par https://","bad"); switchTab("apps"); return; } }
+  var visibleApps=model.apps.filter(function(a){return a.visible!==false;});
+  if(!visibleApps.length){ notify("Ajoutez au moins une application visible avant de publier.","bad"); switchTab("apps"); return; }
+  for(var i=0;i<visibleApps.length;i++){ var a=visibleApps[i]; if(!(a.title||"").trim()){ notify("L'application n°"+(i+1)+" n'a pas de nom.","bad"); switchTab("apps"); return; } if(cleanUrl(a.url)==="#"){ notify("L'adresse de l'application « "+a.title+" » est invalide. Elle doit commencer par https://","bad"); switchTab("apps"); return; } }
   setButtonsBusy(true); var ss=document.getElementById("admSettingsStatus"); if(ss){ss.className="adm-note";ss.textContent="Publication en cours vers GitHub…";}
   notify("Publication en cours…","info");
   var api="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+FILE;
@@ -1049,7 +1011,7 @@ function buildStandaloneHtml(){
   var embed=cloneDoc.querySelector("#idrissadev-content"); if(embed)embed.textContent=JSON.stringify({version:2,content:model.content,apps:model.apps}).replace(/</g,"\\u003c");
   // Remet la grille d'applications dans l'ordre du modèle
   var grid=cloneDoc.querySelector("#grid");
-  if(grid){ grid.innerHTML=""; model.apps.forEach(function(app){var a=document.createElement("a"); a.className="card"; a.setAttribute("data-cat",app.cat||"pro"); var u=cleanUrl(app.url); a.setAttribute("href",u); a.setAttribute("target","_blank"); a.setAttribute("rel","noopener"); var top=document.createElement("div"); top.className="top"; var ic=document.createElement("div"); ic.className="appic"; ic.textContent=app.icon||"✨"; var tg=document.createElement("span"); tg.className="tag"; tg.textContent=app.tag||""; top.appendChild(ic); top.appendChild(tg); a.appendChild(top); var h=document.createElement("h3"); h.textContent=app.title||""; a.appendChild(h); var p=document.createElement("p"); p.textContent=app.desc||""; a.appendChild(p); var go=document.createElement("span"); go.className="go"; go.textContent="Ouvrir "; var ar=document.createElement("span"); ar.textContent="→"; go.appendChild(ar); a.appendChild(go); grid.appendChild(a);}); }
+  if(grid){ grid.innerHTML=""; model.apps.filter(function(app){return app.visible!==false;}).forEach(function(app){var a=document.createElement("a"); a.className="card"; a.setAttribute("data-cat",app.cat||"pro"); var u=cleanUrl(app.url); a.setAttribute("href",u); a.setAttribute("target","_blank"); a.setAttribute("rel","noopener"); var top=document.createElement("div"); top.className="top"; var ic=document.createElement("div"); ic.className="appic"; ic.textContent=app.icon||"✨"; var tg=document.createElement("span"); tg.className="tag"; tg.textContent=app.tag||""; top.appendChild(ic); top.appendChild(tg); a.appendChild(top); var h=document.createElement("h3"); h.textContent=app.title||""; a.appendChild(h); var p=document.createElement("p"); p.textContent=app.desc||""; a.appendChild(p); var go=document.createElement("span"); go.className="go"; go.textContent="Ouvrir "; var ar=document.createElement("span"); ar.textContent="→"; go.appendChild(ar); a.appendChild(go); grid.appendChild(a);}); }
   // Le titre et les champs du site sont déjà à jour dans le DOM vivant
   var html="<!DOCTYPE html>\n"+cloneDoc.outerHTML;
   return html;
