@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05080f">
+<title>IDRISSA DEV — Développeur d'applications web & mobiles</title>
+<meta name="description" content="Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction, sécurité.">
+<meta property="og:title" content="IDRISSA DEV — Développeur d'applications">
+<meta property="og:description" content="IA locale, outils éducatifs et applications utiles, qui tournent directement dans le navigateur ou sur Android.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322c55e'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-weight='900' font-size='34' fill='%23051018'%3EID%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#05080f; --bg2:#080d18; --card:#0b1322; --card2:#0e1829; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --txt:#e9f0f7; --muted:#8ea2b8; --dim:#64748b;
+  --g1:#22c55e; --g2:#06b6d4; --grad:linear-gradient(120deg,#22c55e,#06b6d4);
+  --radius:18px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+::selection{background:rgba(34,197,94,.35)}
+.bg{position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(700px 420px at 82% -6%,rgba(34,197,94,.20),transparent 62%),
+ radial-gradient(680px 480px at -8% 26%,rgba(6,182,212,.16),transparent 62%),
+ radial-gradient(600px 400px at 60% 108%,rgba(34,197,94,.10),transparent 60%), var(--bg);}
+.bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 72%);-webkit-mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 72%)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+
+/* ---------- Nav ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,8,15,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em;font-size:14.5px}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--grad);color:#04120c;display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:0;box-shadow:0 8px 24px rgba(34,197,94,.35)}
+.brand small{display:block;font-weight:600;font-size:10.5px;color:var(--muted);letter-spacing:.14em}
+nav.links{margin-left:auto;display:flex;align-items:center;gap:6px}
+nav.links a{padding:8px 12px;border-radius:10px;font-size:14px;color:#cbd5e1;font-weight:500}
+nav.links a:hover{background:rgba(255,255,255,.06);color:#fff}
+.navgh{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line2);border-radius:11px;font-size:13.5px;font-weight:600}
+.navgh:hover{border-color:var(--g1);color:#a7f3d0}
+@media(max-width:760px){nav.links a.hidem{display:none} .navgh span{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:74px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid rgba(34,197,94,.38);background:rgba(34,197,94,.09);border-radius:999px;font-size:12.5px;font-weight:600;color:#a7f3d0;letter-spacing:.02em}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--g1);box-shadow:0 0 0 4px rgba(34,197,94,.18);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.05;letter-spacing:-.025em;margin:18px 0 16px;font-weight:900}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#b6c4d4;font-size:17.5px;max-width:560px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:13px;font-weight:800;font-size:15px;transition:transform .15s,filter .15s}
+.btn.primary{background:var(--grad);color:#04120c;box-shadow:0 12px 30px rgba(34,197,94,.28)}
+.btn.ghost{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#e2e8f0}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}
+.stat b{display:block;font-size:27px;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat b em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* code card */
+.codecard{position:relative;border-radius:22px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),#0a1220;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;transform:rotate(.6deg)}
+.codecard:before{content:"";position:absolute;inset:-1px;border-radius:22px;background:linear-gradient(120deg,rgba(34,197,94,.55),transparent 35%,transparent 65%,rgba(6,182,212,.5));z-index:-1;filter:blur(22px);opacity:.55}
+.cc-top{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.cc-top i{width:11px;height:11px;border-radius:50%;background:#334155}.cc-top i:nth-child(1){background:#f87171}.cc-top i:nth-child(2){background:#fbbf24}.cc-top i:nth-child(3){background:#34d399}
+.cc-top span{margin-left:8px;font:12px ui-monospace,Consolas,monospace;color:var(--dim)}
+pre.code{margin:0;padding:20px 20px 22px;font:13.5px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;color:#cbd5e1;overflow-x:auto;white-space:pre}
+.k{color:#7dd3fc}.s{color:#86efac}.c{color:#64748b}.n{color:#fca5a5}.p{color:#c084fc}
+.badge-float{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:rgba(6,12,22,.9);border:1px solid var(--line2);padding:9px 13px;border-radius:12px;font-size:12.5px;font-weight:600;color:#d1fae5;backdrop-filter:blur(6px)}
+.badge-float b{color:#4ade80}
+@media(max-width:920px){.hero{grid-template-columns:1fr;padding-top:46px;gap:30px}.codecard{transform:none;max-width:560px}}
+
+/* ---------- Sections ---------- */
+section{padding:56px 0}
+.sec-head{margin-bottom:28px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#4ade80}
+h2{font-size:clamp(25px,3.4vw,36px);letter-spacing:-.02em;margin:8px 0 8px;line-height:1.15;font-weight:850}
+.sec-head p{color:var(--muted);max-width:640px;margin:0;font-size:15.5px}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pillar{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;transition:border-color .2s,transform .2s}
+.pillar:hover{border-color:rgba(34,197,94,.45);transform:translateY(-3px)}
+.pillar .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.28);margin-bottom:14px}
+.pillar h3{margin:0 0 6px;font-size:17px}
+.pillar p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:820px){.pillars{grid-template-columns:1fr}}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.fbtn{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:#cbd5e1;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.fbtn:hover{border-color:rgba(34,197,94,.6);color:#fff}
+.fbtn.active{background:var(--grad);border-color:transparent;color:#04120c}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .25s;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:rgba(34,197,94,.5);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.card:after{content:"";position:absolute;top:-60px;right:-60px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.22),transparent 70%);opacity:0;transition:opacity .25s}
+.card:hover:after{opacity:1}
+.card .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.appic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,rgba(34,197,94,.22),rgba(6,182,212,.16));border:1px solid rgba(34,197,94,.3);flex:0 0 46px}
+.tag{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.28);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.card h3{margin:0 0 5px;font-size:17.5px;letter-spacing:-.01em}
+.card p{margin:0 0 16px;color:var(--muted);font-size:14px;flex:1}
+.card .go{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#86efac}
+.card .go:hover{color:#bbf7d0}
+.card .go span{transition:transform .2s}
+.card:hover .go span{transform:translateX(4px)}
+.card.hide{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pr{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.025)}
+.pr b{display:block;font-size:15.5px;margin-bottom:5px}
+.pr span{color:var(--muted);font-size:14px}
+.pr .num{font:900 13px ui-monospace,Consolas,monospace;color:#4ade80;letter-spacing:.08em}
+@media(max-width:820px){.principles{grid-template-columns:1fr}}
+
+/* CTA */
+.band{position:relative;border-radius:24px;padding:38px 34px;background:linear-gradient(120deg,rgba(34,197,94,.16),rgba(6,182,212,.12)),#081120;border:1px solid rgba(34,197,94,.3);display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap;overflow:hidden}
+.band:before{content:"";position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.35),transparent 65%)}
+.band h2{margin:0 0 6px}
+.band p{margin:0;color:#b6c4d4;max-width:520px;position:relative}
+.band .cta{position:relative}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--dim);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.foot a:hover{color:#86efac}
+@media(max-width:560px){.band{padding:28px 22px}.stats{gap:24px}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="mark">ID</span><span>IDRISSA DEV<small>DÉVELOPPEUR D'APPLICATIONS</small></span></a>
+    <nav class="links">
+      <a href="#services" class="hidem">Ce que je fais</a>
+      <a href="#apps">Applications</a>
+      <a href="#approche" class="hidem">Mon approche</a>
+      <a href="#contact">Contact</a>
+      <a class="navgh" href="https://github.com/issatenor2023-ui" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.78 1.07.78 2.15v3.19c0 .32.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="pill"><i></i>Développeur d'applications web &amp; mobiles</span>
+        <h1>Je transforme des idées en <span class="grad">applications utiles</span>.</h1>
+        <p class="lead">Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion, traduction et sécurité. Simples, rapides, pensées pour être utiles au quotidien.</p>
+        <div class="cta">
+          <a class="btn primary" href="#apps">Découvrir mes applications <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://github.com/issatenor2023-ui" target="_blank" rel="noopener">Voir mon GitHub</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b><em>30+</em></b><span>projets publiés</span></div>
+          <div class="stat"><b><em>15+</em></b><span>applications en ligne</span></div>
+          <div class="stat"><b><em>100 %</em></b><span>dans le navigateur</span></div>
+        </div>
+      </div>
+      <div class="codecard" aria-hidden="true">
+        <div class="cc-top"><i></i><i></i><i></i><span>idrissa.dev — profil</span></div>
+<pre class="code"><span class="c">// idrissadev</span>
+<span class="k">const</span> idrissa = {
+  <span class="s">role</span>: <span class="s">"Développeur d'applications"</span>,
+  <span class="s">outils</span>: [<span class="s">"HTML"</span>, <span class="s">"JavaScript"</span>, <span class="s">"Android"</span>],
+  <span class="s">specialites</span>: [
+    <span class="s">"IA dans le navigateur"</span>,
+    <span class="s">"Éducation &amp; gestion"</span>,
+    <span class="s">"Traduction &amp; voix"</span>
+  ],
+  <span class="s">principe</span>: <span class="s">"Hors ligne d'abord"</span>,
+  <span class="s">pret</span>: <span class="n">true</span>
+};</pre>
+        <div class="badge-float"><b>●</b> Applications dispos. en APK</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="services">
+      <div class="sec-head">
+        <div class="kicker">Ce que je fais</div>
+        <h2>Des applications qui règlent de vrais problèmes.</h2>
+        <p>De l'idée jusqu'à l'application installée sur votre téléphone, en passant par la mise en ligne.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="ic">🤖</div>
+          <h3>IA locale &amp; vision</h3>
+          <p>Détection de visages, d'objets ou de postes par caméra, reconnaissance de plaques, comptage — le traitement reste dans l'appareil.</p>
+        </div>
+        <div class="pillar">
+          <div class="ic">🎓</div>
+          <h3>Éducation &amp; gestion</h3>
+          <p>Générateurs de QCM, quiz de formation, gestion scolaire, bibliothèque numérique, outils d'étude et de révision.</p>
+        </div>
+        <div class="pillar">
+          <div class="ic">📱</div>
+          <h3>Web &amp; Android</h3>
+          <p>Sites et applications installables (PWA, APK), traduction et sous-titres en direct, assistants IA et outils métiers.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="apps">
+      <div class="sec-head">
+        <div class="kicker">Portefeuille</div>
+        <h2>Mes applications</h2>
+        <p>Choisissez une catégorie. Chaque application s'ouvre directement dans votre navigateur.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button type="button" class="fbtn active" data-cat="all">Tout</button>
+        <button type="button" class="fbtn" data-cat="ia">IA &amp; vision</button>
+        <button type="button" class="fbtn" data-cat="edu">Éducation</button>
+        <button type="button" class="fbtn" data-cat="pro">Outils</button>
+      </div>
+      <div class="grid" id="grid">
+
+        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/nimba-nemotron/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🧠</div><span class="tag">IA · Chat</span></div>
+          <h3>Nimba Nemotron</h3>
+          <p>Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/nimba-face/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🙂</div><span class="tag">Reconnaissance</span></div>
+          <h3>Nimba Face</h3>
+          <p>Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/sentinelle-poste/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🛡️</div><span class="tag">Surveillance</span></div>
+          <h3>Sentinelle Poste</h3>
+          <p>Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/santigui-v2/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">👁️</div><span class="tag">Détection d'objets</span></div>
+          <h3>Santigui V2</h3>
+          <p>Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/count-vision-ai/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🔢</div><span class="tag">Comptage</span></div>
+          <h3>Count Vision AI</h3>
+          <p>Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="ia" href="https://issatenor2023-ui.github.io/lecteur-plaques/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🚗</div><span class="tag">Plaques</span></div>
+          <h3>Lecteur de plaques</h3>
+          <p>Lit les plaques d'immatriculation par la caméra, en français, anglais et russe.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="edu" href="https://issatenor2023-ui.github.io/nimba-quiz/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">📝</div><span class="tag">QCM</span></div>
+          <h3>Nimba Quiz</h3>
+          <p>Génère des QCM à partir d'un PDF et produit un quiz interactif hors ligne, à partager avec les élèves.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="edu" href="https://issatenor2023-ui.github.io/quiz-enppc/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">⚖️</div><span class="tag">Formation</span></div>
+          <h3>Quiz ENPPC</h3>
+          <p>Quiz de formation sur la procédure pénale et le droit pénal guinéens, avec espace formateur.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="edu" href="https://issatenor2023-ui.github.io/ecc-app/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">📚</div><span class="tag">Compétences</span></div>
+          <h3>Nimba ECC</h3>
+          <p>Catalogue interactif des compétences, des agents et des commandes, pensé comme un référentiel vivant.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="pro" href="https://issatenor2023-ui.github.io/nimba-cicada/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🎙️</div><span class="tag">Traduction</span></div>
+          <h3>Nimba Traduction</h3>
+          <p>Sous-titres bilingues en direct, traduction, interprète et notes de réunion, directement dans le navigateur.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="pro" href="https://issatenor2023-ui.github.io/nimba-ceo-cto/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🏢</div><span class="tag">Entreprise IA</span></div>
+          <h3>Nimba CEO CTO</h3>
+          <p>L'entreprise pilotée par IA : organigramme CEO → CTO, objectifs, tâches et discussion avec vos agents.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="pro" href="https://issatenor2023-ui.github.io/nimba-design/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🎨</div><span class="tag">Création</span></div>
+          <h3>Nimba Design</h3>
+          <p>Retouche photo avec détourage, montage vidéo avec incrustation, diaporama et export PowerPoint.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="pro" href="https://issatenor2023-ui.github.io/qr-pass/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🎫</div><span class="tag">Accès</span></div>
+          <h3>QR Pass</h3>
+          <p>Génération de badges QR, lecture par caméra, vérification et journal des entrées et sorties.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="pro" href="https://issatenor2023-ui.github.io/nimba-browser/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🧭</div><span class="tag">Navigation</span></div>
+          <h3>Nimba Browser</h3>
+          <p>Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+        <a class="card" data-cat="pro" href="https://issatenor2023-ui.github.io/allo-police/" target="_blank" rel="noopener">
+          <div class="top"><div class="appic">🚨</div><span class="tag">Urgence</span></div>
+          <h3>Allo Police</h3>
+          <p>Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.</p>
+          <span class="go">Ouvrir <span>→</span></span>
+        </a>
+
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="approche">
+      <div class="sec-head">
+        <div class="kicker">Mon approche</div>
+        <h2>Trois principes dans chaque projet.</h2>
+      </div>
+      <div class="principles">
+        <div class="pr"><div class="num">01</div><b>Hors ligne d'abord</b><span>Quand c'est possible, tout fonctionne sans connexion et les données restent sur l'appareil.</span></div>
+        <div class="pr"><div class="num">02</div><b>Simple et utile</b><span>Une interface claire, en français, qui va droit au but sans compétence technique.</span></div>
+        <div class="pr"><div class="num">03</div><b>Sécurisé par défaut</b><span>Pas de comptes inutiles, pas de données envoyées à des tiers, des permissions réduites au minimum.</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section id="contact">
+      <div class="band">
+        <div>
+          <h2>Un projet, une idée, une application ?</h2>
+          <p>Écrivez-moi ou retrouvez tout mon code sur GitHub. Je réponds avec plaisir.</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="mailto:issatenor2023@gmail.com">✉️ Me contacter</a>
+          <a class="btn ghost" href="https://github.com/issatenor2023-ui" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year">2026</span> <b style="color:#cbd5e1">IDRISSA DEV</b> — Développeur d'applications web &amp; mobiles.</div>
+    <div><a href="https://github.com/issatenor2023-ui" target="_blank" rel="noopener">github.com/issatenor2023-ui</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('#filters .fbtn');
+  var cards = document.querySelectorAll('#grid .card');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function(){
+      var cat = this.getAttribute('data-cat');
+      for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+      this.classList.add('active');
+      for (var k = 0; k < cards.length; k++) {
+        var c = cards[k];
+        c.classList.toggle('hide', cat !== 'all' && c.getAttribute('data-cat') !== cat);
+      }
+    });
+  }
+  var y = document.getElementById('year'); if (y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
