@@ -289,6 +289,14 @@ body.adm-open{overflow:hidden}
 body.adm-open .builder-fab,.preview-mode .builder-fab,.preview-mode .adm-link{display:none!important}
 @media(max-width:560px){.builder-fab{right:14px;bottom:14px;padding:11px 15px;font-size:13px}}
 
+/* ===== Comptes, mots de passe et éditeurs ===== */
+.adm-account{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #dcdcde;border-radius:6px;margin:0 0 8px;background:#fff;flex-wrap:wrap}
+.adm-account .who{flex:1;min-width:150px}
+.adm-account .who b{display:block;font-size:13px;color:#1d2327}
+.adm-account .who small{color:#646970;font-size:11.5px}
+.adm-role{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f0f6fc;color:#2271b1;border:1px solid #72aee6;white-space:nowrap}
+.adm-role.admin{background:#edfaef;color:#007017;border-color:#00a32a}
+
 </style>
 </head>
 <body>
@@ -495,11 +503,12 @@ body.adm-open .builder-fab,.preview-mode .builder-fab,.preview-mode .adm-link{di
     <form class="adm-login-card" id="admLoginForm" autocomplete="off">
       <div class="adm-logo" id="admLoginLogo">ID</div>
       <h2>Administration du site</h2>
-      <p>Connectez-vous pour modifier IDRISSA DEV.</p>
-      <div class="adm-login-err" id="admLoginErr">Mot de passe incorrect. Réessayez.</div>
-      <input type="password" id="admPass" placeholder="Mot de passe administrateur" autocomplete="current-password" aria-label="Mot de passe administrateur">
+      <p>Connectez-vous avec votre identifiant et votre mot de passe.</p>
+      <div class="adm-login-err" id="admLoginErr">Identifiant ou mot de passe incorrect.</div>
+      <input type="text" id="admUser" value="idrissa" placeholder="Identifiant (ex. idrissa)" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="Identifiant">
+      <input type="password" id="admPass" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe">
       <button class="adm-btn primary" type="submit">Se connecter</button>
-      <div class="adm-footer-note">Espace réservé à Idrissa Bangoura.</div>
+      <div class="adm-footer-note">Espace réservé à Idrissa Bangoura et à ses éditeurs autorisés.</div>
     </form>
   </div>
 
@@ -524,7 +533,7 @@ body.adm-open .builder-fab,.preview-mode .builder-fab,.preview-mode .adm-link{di
         <h1 id="admTopTitle">Tableau de bord</h1>
         <a class="adm-btn ghost small" href="./" target="_blank" rel="noopener">👁 Aperçu</a>
         <button type="button" class="adm-btn green small" data-publish>☁ Publier</button>
-        <div class="adm-user"><div class="adm-avatar">IB</div><span class="un">Idrissa</span><button type="button" class="adm-btn gray small" id="admLogout">Quitter</button></div>
+        <div class="adm-user"><div class="adm-avatar" id="admAvatar">IB</div><span class="un" id="admUserName">Idrissa</span><button type="button" class="adm-btn gray small" id="admLogout">Quitter</button></div>
       </div>
 
       <div class="adm-body" id="admBody">
@@ -532,7 +541,7 @@ body.adm-open .builder-fab,.preview-mode .builder-fab,.preview-mode .adm-link{di
         <div class="adm-panel active" id="panel-dash">
           <div class="adm-inner">
             <h2 class="adm-title">Tableau de bord</h2>
-            <p class="adm-sub">Bienvenue Idrissa. Modifiez le contenu, regardez l'aperçu, puis publiez.</p>
+            <p class="adm-sub" id="admWelcome">Bienvenue Idrissa. Modifiez le contenu, regardez l'aperçu, puis publiez.</p>
             <div class="adm-card">
               <div class="adm-welcome">
                 <div>
@@ -605,6 +614,32 @@ body.adm-open .builder-fab,.preview-mode .builder-fab,.preview-mode .adm-link{di
             <h2 class="adm-title">Réglages &amp; publication</h2>
             <p class="adm-sub">Reliez le panneau à votre dépôt GitHub pour publier le site en un clic.</p>
 
+            <div class="adm-card" id="admSecurityCard">
+              <h2>Mon compte et éditeurs</h2>
+              <p class="adm-hint">Modifiez votre mot de passe ou ajoutez des personnes autorisées à ouvrir le WebBuilder. Les modifications de comptes sont enregistrées dans le brouillon puis publiées avec le site. Seule une empreinte SHA-256 du mot de passe est conservée, jamais le mot de passe en clair. Sur un site statique, cette protection est une barrière côté navigateur, pas une authentification serveur.</p>
+              <div class="adm-note" id="admAccountNotice"></div>
+              <h3 class="adm-subh">Changer mon mot de passe</h3>
+              <div class="adm-grid2">
+                <div class="adm-field"><label for="admCurrentPass">Mot de passe actuel</label><input type="password" id="admCurrentPass" autocomplete="current-password"></div>
+                <div class="adm-field"><label for="admNewPass">Nouveau mot de passe</label><input type="password" id="admNewPass" autocomplete="new-password" placeholder="6 caractères minimum"></div>
+                <div class="adm-field"><label for="admConfirmPass">Confirmer le nouveau mot de passe</label><input type="password" id="admConfirmPass" autocomplete="new-password"></div>
+              </div>
+              <div class="adm-actions" style="margin-top:12px"><button type="button" class="adm-btn primary" id="admChangePass">Changer mon mot de passe</button></div>
+              <div class="adm-sep"></div>
+              <div id="admEditorAdminOnly">
+                <h3 class="adm-subh">Éditeurs du site</h3>
+                <div id="admEditorsList"></div>
+                <h3 class="adm-subh">Ajouter un éditeur</h3>
+                <div class="adm-grid2">
+                  <div class="adm-field"><label for="admNewEditorName">Nom affiché</label><input type="text" id="admNewEditorName" placeholder="Ex. Mamadou"></div>
+                  <div class="adm-field"><label for="admNewEditorLogin">Identifiant de connexion</label><input type="text" id="admNewEditorLogin" placeholder="Ex. mamadou" autocapitalize="none" spellcheck="false"></div>
+                  <div class="adm-field"><label for="admNewEditorPass">Mot de passe de l'éditeur</label><input type="password" id="admNewEditorPass" placeholder="6 caractères minimum" autocomplete="new-password"></div>
+                </div>
+                <div class="adm-actions" style="margin-top:12px"><button type="button" class="adm-btn green" id="admAddEditor">＋ Ajouter cet éditeur</button></div>
+                <div class="adm-note warn" style="margin-top:14px">Un éditeur peut modifier les textes et les applications du site. Pour publier vers GitHub, il devra saisir son propre jeton GitHub dans Réglages. Pour retirer un éditeur, utilisez le bouton Supprimer.</div>
+              </div>
+            </div>
+
             <div class="adm-card">
               <h2>Connexion GitHub</h2>
               <p class="adm-hint">Le jeton reste uniquement dans ce navigateur et sert à mettre à jour le fichier index.html de votre dépôt. Ne le partagez avec personne.</p>
@@ -656,7 +691,7 @@ body.adm-open .builder-fab,.preview-mode .builder-fab,.preview-mode .adm-link{di
   <div class="adm-toast" id="admToast"></div>
 </div>
 
-<script type="application/json" id="idrissadev-content">{"version":2,"content":{"brand.mark":"ID","brand.name":"IDRISSA DEV","brand.sub":"DÉVELOPPEUR D'APPLICATIONS","meta.title":"IDRISSA DEV — Développeur d'applications web & mobiles","meta.description":"Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction.","hero.pill":"Développeur d'applications web & mobiles","hero.title1":"Je transforme des idées en ","hero.title2":"applications utiles","hero.title3":".","hero.lead":"Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion et traduction. Simples, rapides, pensées pour être utiles au quotidien.","hero.cta1":"Découvrir mes applications","hero.cta2":"Voir mon GitHub","hero.stat1.value":"30+","hero.stat1.label":"projets publiés","hero.stat2.value":"8","hero.stat2.label":"applications en ligne","hero.stat3.value":"100 %","hero.stat3.label":"dans le navigateur","hero.badge":"Applications dispos. en APK","services.kicker":"Ce que je fais","services.title":"Des applications qui règlent de vrais problèmes.","services.lead":"De l'idée jusqu'à l'application installée sur votre téléphone, en passant par la mise en ligne.","services.i0.icon":"🤖","services.i0.title":"IA locale & utile","services.i0.text":"Assistants de chat, génération de quiz et outils intelligents qui tournent dans le navigateur, avec des modèles ouverts.","services.i1.icon":"🎓","services.i1.title":"Éducation & gestion","services.i1.text":"Générateurs de QCM, quiz de formation, gestion scolaire, bibliothèque numérique, outils d'étude et de révision.","services.i2.icon":"📱","services.i2.title":"Web & Android","services.i2.text":"Sites et applications installables (PWA, APK), traduction et sous-titres en direct, assistants IA et outils métiers.","apps.kicker":"Portefeuille","apps.title":"Mes applications","apps.lead":"Choisissez une catégorie. Chaque application s'ouvre directement dans votre navigateur.","approach.kicker":"Mon approche","approach.title":"Trois principes dans chaque projet.","approach.i0.num":"01","approach.i0.title":"Hors ligne d'abord","approach.i0.text":"Quand c'est possible, tout fonctionne sans connexion et les données restent sur l'appareil.","approach.i1.num":"02","approach.i1.title":"Simple et utile","approach.i1.text":"Une interface claire, en français, qui va droit au but sans compétence technique.","approach.i2.num":"03","approach.i2.title":"Sécurisé par défaut","approach.i2.text":"Pas de comptes inutiles, pas de données envoyées à des tiers, des permissions réduites au minimum.","contact.title":"Un projet, une idée, une application ?","contact.text":"Écrivez-moi ou retrouvez tout mon code sur GitHub. Je réponds avec plaisir.","contact.email":"issatenor2023@gmail.com","contact.emailLabel":"✉️ Me contacter","contact.githubUrl":"https://github.com/issatenor2023-ui","contact.githubLabel":"GitHub","footer.tagline":"Développeur d'applications web & mobiles.","footer.githubLabel":"github.com/issatenor2023-ui"},"apps":[{"id":"app-nimba-nemotron","cat":"ia","icon":"🧠","tag":"IA · Chat","title":"Nimba Nemotron","desc":"Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.","url":"https://issatenor2023-ui.github.io/nimba-nemotron/"},{"id":"app-nimba-face","cat":"ia","icon":"🙂","tag":"Reconnaissance","title":"Nimba Face","desc":"Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.","url":"https://issatenor2023-ui.github.io/nimba-face/","visible":false},{"id":"app-sentinelle-poste","cat":"ia","icon":"🛡️","tag":"Surveillance","title":"Sentinelle Poste","desc":"Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.","url":"https://issatenor2023-ui.github.io/sentinelle-poste/","visible":false},{"id":"app-santigui-v2","cat":"ia","icon":"👁️","tag":"Détection d'objets","title":"Santigui V2","desc":"Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.","url":"https://issatenor2023-ui.github.io/santigui-v2/","visible":false},{"id":"app-count-vision-ai","cat":"ia","icon":"🔢","tag":"Comptage","title":"Count Vision AI","desc":"Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.","url":"https://issatenor2023-ui.github.io/count-vision-ai/","visible":false},{"id":"app-nimba-quiz","cat":"edu","icon":"📝","tag":"QCM","title":"Nimba Quiz","desc":"Génère des QCM à partir d'un PDF et produit un quiz interactif hors ligne, à partager avec les élèves.","url":"https://issatenor2023-ui.github.io/nimba-quiz/"},{"id":"app-quiz-enppc","cat":"edu","icon":"⚖️","tag":"Formation","title":"Quiz ENPPC","desc":"Quiz de formation sur la procédure pénale et le droit pénal guinéens, avec espace formateur.","url":"https://issatenor2023-ui.github.io/quiz-enppc/"},{"id":"app-ecc-app","cat":"edu","icon":"📚","tag":"Compétences","title":"Nimba ECC","desc":"Catalogue interactif des compétences, des agents et des commandes, pensé comme un référentiel vivant.","url":"https://issatenor2023-ui.github.io/ecc-app/"},{"id":"app-nimba-cicada","cat":"pro","icon":"🎙️","tag":"Traduction","title":"Nimba Traduction","desc":"Sous-titres bilingues en direct, traduction, interprète et notes de réunion, directement dans le navigateur.","url":"https://issatenor2023-ui.github.io/nimba-cicada/"},{"id":"app-nimba-ceo-cto","cat":"pro","icon":"🏢","tag":"Entreprise IA","title":"Nimba CEO CTO","desc":"L'entreprise pilotée par IA : organigramme CEO → CTO, objectifs, tâches et discussion avec vos agents.","url":"https://issatenor2023-ui.github.io/nimba-ceo-cto/"},{"id":"app-nimba-design","cat":"pro","icon":"🎨","tag":"Création","title":"Nimba Design","desc":"Retouche photo avec détourage, montage vidéo avec incrustation, diaporama et export PowerPoint.","url":"https://issatenor2023-ui.github.io/nimba-design/"},{"id":"app-nimba-browser","cat":"pro","icon":"🧭","tag":"Navigation","title":"Nimba Browser","desc":"Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/nimba-browser/"},{"id":"app-allo-police","cat":"pro","icon":"🚨","tag":"Urgence","title":"Allo Police","desc":"Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.","url":"https://issatenor2023-ui.github.io/allo-police/","visible":false}]}</script>
+<script type="application/json" id="idrissadev-content">{"version":2,"content":{"brand.mark":"ID","brand.name":"IDRISSA DEV","brand.sub":"DÉVELOPPEUR D'APPLICATIONS","meta.title":"IDRISSA DEV — Développeur d'applications web & mobiles","meta.description":"Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction.","hero.pill":"Développeur d'applications web & mobiles","hero.title1":"Je transforme des idées en ","hero.title2":"applications utiles","hero.title3":".","hero.lead":"Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion et traduction. Simples, rapides, pensées pour être utiles au quotidien.","hero.cta1":"Découvrir mes applications","hero.cta2":"Voir mon GitHub","hero.stat1.value":"30+","hero.stat1.label":"projets publiés","hero.stat2.value":"8","hero.stat2.label":"applications en ligne","hero.stat3.value":"100 %","hero.stat3.label":"dans le navigateur","hero.badge":"Applications dispos. en APK","services.kicker":"Ce que je fais","services.title":"Des applications qui règlent de vrais problèmes.","services.lead":"De l'idée jusqu'à l'application installée sur votre téléphone, en passant par la mise en ligne.","services.i0.icon":"🤖","services.i0.title":"IA locale & utile","services.i0.text":"Assistants de chat, génération de quiz et outils intelligents qui tournent dans le navigateur, avec des modèles ouverts.","services.i1.icon":"🎓","services.i1.title":"Éducation & gestion","services.i1.text":"Générateurs de QCM, quiz de formation, gestion scolaire, bibliothèque numérique, outils d'étude et de révision.","services.i2.icon":"📱","services.i2.title":"Web & Android","services.i2.text":"Sites et applications installables (PWA, APK), traduction et sous-titres en direct, assistants IA et outils métiers.","apps.kicker":"Portefeuille","apps.title":"Mes applications","apps.lead":"Choisissez une catégorie. Chaque application s'ouvre directement dans votre navigateur.","approach.kicker":"Mon approche","approach.title":"Trois principes dans chaque projet.","approach.i0.num":"01","approach.i0.title":"Hors ligne d'abord","approach.i0.text":"Quand c'est possible, tout fonctionne sans connexion et les données restent sur l'appareil.","approach.i1.num":"02","approach.i1.title":"Simple et utile","approach.i1.text":"Une interface claire, en français, qui va droit au but sans compétence technique.","approach.i2.num":"03","approach.i2.title":"Sécurisé par défaut","approach.i2.text":"Pas de comptes inutiles, pas de données envoyées à des tiers, des permissions réduites au minimum.","contact.title":"Un projet, une idée, une application ?","contact.text":"Écrivez-moi ou retrouvez tout mon code sur GitHub. Je réponds avec plaisir.","contact.email":"issatenor2023@gmail.com","contact.emailLabel":"✉️ Me contacter","contact.githubUrl":"https://github.com/issatenor2023-ui","contact.githubLabel":"GitHub","footer.tagline":"Développeur d'applications web & mobiles.","footer.githubLabel":"github.com/issatenor2023-ui"},"apps":[{"id":"app-nimba-nemotron","cat":"ia","icon":"🧠","tag":"IA · Chat","title":"Nimba Nemotron","desc":"Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.","url":"https://issatenor2023-ui.github.io/nimba-nemotron/"},{"id":"app-nimba-face","cat":"ia","icon":"🙂","tag":"Reconnaissance","title":"Nimba Face","desc":"Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.","url":"https://issatenor2023-ui.github.io/nimba-face/","visible":false},{"id":"app-sentinelle-poste","cat":"ia","icon":"🛡️","tag":"Surveillance","title":"Sentinelle Poste","desc":"Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.","url":"https://issatenor2023-ui.github.io/sentinelle-poste/","visible":false},{"id":"app-santigui-v2","cat":"ia","icon":"👁️","tag":"Détection d'objets","title":"Santigui V2","desc":"Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.","url":"https://issatenor2023-ui.github.io/santigui-v2/","visible":false},{"id":"app-count-vision-ai","cat":"ia","icon":"🔢","tag":"Comptage","title":"Count Vision AI","desc":"Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.","url":"https://issatenor2023-ui.github.io/count-vision-ai/","visible":false},{"id":"app-nimba-quiz","cat":"edu","icon":"📝","tag":"QCM","title":"Nimba Quiz","desc":"Génère des QCM à partir d'un PDF et produit un quiz interactif hors ligne, à partager avec les élèves.","url":"https://issatenor2023-ui.github.io/nimba-quiz/"},{"id":"app-quiz-enppc","cat":"edu","icon":"⚖️","tag":"Formation","title":"Quiz ENPPC","desc":"Quiz de formation sur la procédure pénale et le droit pénal guinéens, avec espace formateur.","url":"https://issatenor2023-ui.github.io/quiz-enppc/"},{"id":"app-ecc-app","cat":"edu","icon":"📚","tag":"Compétences","title":"Nimba ECC","desc":"Catalogue interactif des compétences, des agents et des commandes, pensé comme un référentiel vivant.","url":"https://issatenor2023-ui.github.io/ecc-app/"},{"id":"app-nimba-cicada","cat":"pro","icon":"🎙️","tag":"Traduction","title":"Nimba Traduction","desc":"Sous-titres bilingues en direct, traduction, interprète et notes de réunion, directement dans le navigateur.","url":"https://issatenor2023-ui.github.io/nimba-cicada/"},{"id":"app-nimba-ceo-cto","cat":"pro","icon":"🏢","tag":"Entreprise IA","title":"Nimba CEO CTO","desc":"L'entreprise pilotée par IA : organigramme CEO → CTO, objectifs, tâches et discussion avec vos agents.","url":"https://issatenor2023-ui.github.io/nimba-ceo-cto/"},{"id":"app-nimba-design","cat":"pro","icon":"🎨","tag":"Création","title":"Nimba Design","desc":"Retouche photo avec détourage, montage vidéo avec incrustation, diaporama et export PowerPoint.","url":"https://issatenor2023-ui.github.io/nimba-design/"},{"id":"app-nimba-browser","cat":"pro","icon":"🧭","tag":"Navigation","title":"Nimba Browser","desc":"Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/nimba-browser/"},{"id":"app-allo-police","cat":"pro","icon":"🚨","tag":"Urgence","title":"Allo Police","desc":"Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.","url":"https://issatenor2023-ui.github.io/allo-police/","visible":false}],"security":{"accounts":[{"id":"owner","name":"Idrissa","login":"idrissa","role":"admin","passwordHash":"cdccf4a4aa6a95a085db1fe87b0de8e51cd5b1021480db9dd5ec807604c83011"}]}}</script>
 <script>
 
 (function(){
@@ -667,7 +702,7 @@ var DRAFT_KEY="idrissadev_admin_draft_v2";
 var TOKEN_KEY="idrissadev_github_token_v1";
 var LASTPUB_KEY="idrissadev_last_publish_v1";
 var SESSION_KEY="idrissadev_admin_session";
-var DEFAULT_MODEL={"version":2,"content":{"brand.mark":"ID","brand.name":"IDRISSA DEV","brand.sub":"DÉVELOPPEUR D'APPLICATIONS","meta.title":"IDRISSA DEV — Développeur d'applications web & mobiles","meta.description":"Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction.","hero.pill":"Développeur d'applications web & mobiles","hero.title1":"Je transforme des idées en ","hero.title2":"applications utiles","hero.title3":".","hero.lead":"Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion et traduction. Simples, rapides, pensées pour être utiles au quotidien.","hero.cta1":"Découvrir mes applications","hero.cta2":"Voir mon GitHub","hero.stat1.value":"30+","hero.stat1.label":"projets publiés","hero.stat2.value":"8","hero.stat2.label":"applications en ligne","hero.stat3.value":"100 %","hero.stat3.label":"dans le navigateur","hero.badge":"Applications dispos. en APK","services.kicker":"Ce que je fais","services.title":"Des applications qui règlent de vrais problèmes.","services.lead":"De l'idée jusqu'à l'application installée sur votre téléphone, en passant par la mise en ligne.","services.i0.icon":"🤖","services.i0.title":"IA locale & utile","services.i0.text":"Assistants de chat, génération de quiz et outils intelligents qui tournent dans le navigateur, avec des modèles ouverts.","services.i1.icon":"🎓","services.i1.title":"Éducation & gestion","services.i1.text":"Générateurs de QCM, quiz de formation, gestion scolaire, bibliothèque numérique, outils d'étude et de révision.","services.i2.icon":"📱","services.i2.title":"Web & Android","services.i2.text":"Sites et applications installables (PWA, APK), traduction et sous-titres en direct, assistants IA et outils métiers.","apps.kicker":"Portefeuille","apps.title":"Mes applications","apps.lead":"Choisissez une catégorie. Chaque application s'ouvre directement dans votre navigateur.","approach.kicker":"Mon approche","approach.title":"Trois principes dans chaque projet.","approach.i0.num":"01","approach.i0.title":"Hors ligne d'abord","approach.i0.text":"Quand c'est possible, tout fonctionne sans connexion et les données restent sur l'appareil.","approach.i1.num":"02","approach.i1.title":"Simple et utile","approach.i1.text":"Une interface claire, en français, qui va droit au but sans compétence technique.","approach.i2.num":"03","approach.i2.title":"Sécurisé par défaut","approach.i2.text":"Pas de comptes inutiles, pas de données envoyées à des tiers, des permissions réduites au minimum.","contact.title":"Un projet, une idée, une application ?","contact.text":"Écrivez-moi ou retrouvez tout mon code sur GitHub. Je réponds avec plaisir.","contact.email":"issatenor2023@gmail.com","contact.emailLabel":"✉️ Me contacter","contact.githubUrl":"https://github.com/issatenor2023-ui","contact.githubLabel":"GitHub","footer.tagline":"Développeur d'applications web & mobiles.","footer.githubLabel":"github.com/issatenor2023-ui"},"apps":[{"id":"app-nimba-nemotron","cat":"ia","icon":"🧠","tag":"IA · Chat","title":"Nimba Nemotron","desc":"Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.","url":"https://issatenor2023-ui.github.io/nimba-nemotron/"},{"id":"app-nimba-face","cat":"ia","icon":"🙂","tag":"Reconnaissance","title":"Nimba Face","desc":"Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.","url":"https://issatenor2023-ui.github.io/nimba-face/","visible":false},{"id":"app-sentinelle-poste","cat":"ia","icon":"🛡️","tag":"Surveillance","title":"Sentinelle Poste","desc":"Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.","url":"https://issatenor2023-ui.github.io/sentinelle-poste/","visible":false},{"id":"app-santigui-v2","cat":"ia","icon":"👁️","tag":"Détection d'objets","title":"Santigui V2","desc":"Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.","url":"https://issatenor2023-ui.github.io/santigui-v2/","visible":false},{"id":"app-count-vision-ai","cat":"ia","icon":"🔢","tag":"Comptage","title":"Count Vision AI","desc":"Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.","url":"https://issatenor2023-ui.github.io/count-vision-ai/","visible":false},{"id":"app-nimba-quiz","cat":"edu","icon":"📝","tag":"QCM","title":"Nimba Quiz","desc":"Génère des QCM à partir d'un PDF et produit un quiz interactif hors ligne, à partager avec les élèves.","url":"https://issatenor2023-ui.github.io/nimba-quiz/"},{"id":"app-quiz-enppc","cat":"edu","icon":"⚖️","tag":"Formation","title":"Quiz ENPPC","desc":"Quiz de formation sur la procédure pénale et le droit pénal guinéens, avec espace formateur.","url":"https://issatenor2023-ui.github.io/quiz-enppc/"},{"id":"app-ecc-app","cat":"edu","icon":"📚","tag":"Compétences","title":"Nimba ECC","desc":"Catalogue interactif des compétences, des agents et des commandes, pensé comme un référentiel vivant.","url":"https://issatenor2023-ui.github.io/ecc-app/"},{"id":"app-nimba-cicada","cat":"pro","icon":"🎙️","tag":"Traduction","title":"Nimba Traduction","desc":"Sous-titres bilingues en direct, traduction, interprète et notes de réunion, directement dans le navigateur.","url":"https://issatenor2023-ui.github.io/nimba-cicada/"},{"id":"app-nimba-ceo-cto","cat":"pro","icon":"🏢","tag":"Entreprise IA","title":"Nimba CEO CTO","desc":"L'entreprise pilotée par IA : organigramme CEO → CTO, objectifs, tâches et discussion avec vos agents.","url":"https://issatenor2023-ui.github.io/nimba-ceo-cto/"},{"id":"app-nimba-design","cat":"pro","icon":"🎨","tag":"Création","title":"Nimba Design","desc":"Retouche photo avec détourage, montage vidéo avec incrustation, diaporama et export PowerPoint.","url":"https://issatenor2023-ui.github.io/nimba-design/"},{"id":"app-nimba-browser","cat":"pro","icon":"🧭","tag":"Navigation","title":"Nimba Browser","desc":"Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/nimba-browser/"},{"id":"app-allo-police","cat":"pro","icon":"🚨","tag":"Urgence","title":"Allo Police","desc":"Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.","url":"https://issatenor2023-ui.github.io/allo-police/","visible":false}]};
+var DEFAULT_MODEL={"version":2,"content":{"brand.mark":"ID","brand.name":"IDRISSA DEV","brand.sub":"DÉVELOPPEUR D'APPLICATIONS","meta.title":"IDRISSA DEV — Développeur d'applications web & mobiles","meta.description":"Idrissa Dev — je conçois des applications web et Android : IA dans le navigateur, éducation, gestion, traduction.","hero.pill":"Développeur d'applications web & mobiles","hero.title1":"Je transforme des idées en ","hero.title2":"applications utiles","hero.title3":".","hero.lead":"Je conçois des applications qui tournent directement dans le navigateur ou sur Android : intelligence artificielle, éducation, gestion et traduction. Simples, rapides, pensées pour être utiles au quotidien.","hero.cta1":"Découvrir mes applications","hero.cta2":"Voir mon GitHub","hero.stat1.value":"30+","hero.stat1.label":"projets publiés","hero.stat2.value":"8","hero.stat2.label":"applications en ligne","hero.stat3.value":"100 %","hero.stat3.label":"dans le navigateur","hero.badge":"Applications dispos. en APK","services.kicker":"Ce que je fais","services.title":"Des applications qui règlent de vrais problèmes.","services.lead":"De l'idée jusqu'à l'application installée sur votre téléphone, en passant par la mise en ligne.","services.i0.icon":"🤖","services.i0.title":"IA locale & utile","services.i0.text":"Assistants de chat, génération de quiz et outils intelligents qui tournent dans le navigateur, avec des modèles ouverts.","services.i1.icon":"🎓","services.i1.title":"Éducation & gestion","services.i1.text":"Générateurs de QCM, quiz de formation, gestion scolaire, bibliothèque numérique, outils d'étude et de révision.","services.i2.icon":"📱","services.i2.title":"Web & Android","services.i2.text":"Sites et applications installables (PWA, APK), traduction et sous-titres en direct, assistants IA et outils métiers.","apps.kicker":"Portefeuille","apps.title":"Mes applications","apps.lead":"Choisissez une catégorie. Chaque application s'ouvre directement dans votre navigateur.","approach.kicker":"Mon approche","approach.title":"Trois principes dans chaque projet.","approach.i0.num":"01","approach.i0.title":"Hors ligne d'abord","approach.i0.text":"Quand c'est possible, tout fonctionne sans connexion et les données restent sur l'appareil.","approach.i1.num":"02","approach.i1.title":"Simple et utile","approach.i1.text":"Une interface claire, en français, qui va droit au but sans compétence technique.","approach.i2.num":"03","approach.i2.title":"Sécurisé par défaut","approach.i2.text":"Pas de comptes inutiles, pas de données envoyées à des tiers, des permissions réduites au minimum.","contact.title":"Un projet, une idée, une application ?","contact.text":"Écrivez-moi ou retrouvez tout mon code sur GitHub. Je réponds avec plaisir.","contact.email":"issatenor2023@gmail.com","contact.emailLabel":"✉️ Me contacter","contact.githubUrl":"https://github.com/issatenor2023-ui","contact.githubLabel":"GitHub","footer.tagline":"Développeur d'applications web & mobiles.","footer.githubLabel":"github.com/issatenor2023-ui"},"apps":[{"id":"app-nimba-nemotron","cat":"ia","icon":"🧠","tag":"IA · Chat","title":"Nimba Nemotron","desc":"Assistant de chat propulsé par les modèles ouverts NVIDIA Nemotron, avec une clé gratuite OpenRouter ou NVIDIA.","url":"https://issatenor2023-ui.github.io/nimba-nemotron/"},{"id":"app-nimba-face","cat":"ia","icon":"🙂","tag":"Reconnaissance","title":"Nimba Face","desc":"Reconnaît un visage depuis la caméra ou une photo, avec 3 à 5 captures par personne. Aucune image n'est envoyée.","url":"https://issatenor2023-ui.github.io/nimba-face/","visible":false},{"id":"app-sentinelle-poste","cat":"ia","icon":"🛡️","tag":"Surveillance","title":"Sentinelle Poste","desc":"Détecte le chef de poste par caméra, chronomètre sa présence et son absence, journalise les périodes et exporte des rapports.","url":"https://issatenor2023-ui.github.io/sentinelle-poste/","visible":false},{"id":"app-santigui-v2","cat":"ia","icon":"👁️","tag":"Détection d'objets","title":"Santigui V2","desc":"Détecteur d'objets par IA locale (YOLOv8n) sur caméra ou photos, avec une interface française.","url":"https://issatenor2023-ui.github.io/santigui-v2/","visible":false},{"id":"app-count-vision-ai","cat":"ia","icon":"🔢","tag":"Comptage","title":"Count Vision AI","desc":"Compte des objets à partir d'un simple échantillon, 100 % dans le navigateur, sans serveur.","url":"https://issatenor2023-ui.github.io/count-vision-ai/","visible":false},{"id":"app-nimba-quiz","cat":"edu","icon":"📝","tag":"QCM","title":"Nimba Quiz","desc":"Génère des QCM à partir d'un PDF et produit un quiz interactif hors ligne, à partager avec les élèves.","url":"https://issatenor2023-ui.github.io/nimba-quiz/"},{"id":"app-quiz-enppc","cat":"edu","icon":"⚖️","tag":"Formation","title":"Quiz ENPPC","desc":"Quiz de formation sur la procédure pénale et le droit pénal guinéens, avec espace formateur.","url":"https://issatenor2023-ui.github.io/quiz-enppc/"},{"id":"app-ecc-app","cat":"edu","icon":"📚","tag":"Compétences","title":"Nimba ECC","desc":"Catalogue interactif des compétences, des agents et des commandes, pensé comme un référentiel vivant.","url":"https://issatenor2023-ui.github.io/ecc-app/"},{"id":"app-nimba-cicada","cat":"pro","icon":"🎙️","tag":"Traduction","title":"Nimba Traduction","desc":"Sous-titres bilingues en direct, traduction, interprète et notes de réunion, directement dans le navigateur.","url":"https://issatenor2023-ui.github.io/nimba-cicada/"},{"id":"app-nimba-ceo-cto","cat":"pro","icon":"🏢","tag":"Entreprise IA","title":"Nimba CEO CTO","desc":"L'entreprise pilotée par IA : organigramme CEO → CTO, objectifs, tâches et discussion avec vos agents.","url":"https://issatenor2023-ui.github.io/nimba-ceo-cto/"},{"id":"app-nimba-design","cat":"pro","icon":"🎨","tag":"Création","title":"Nimba Design","desc":"Retouche photo avec détourage, montage vidéo avec incrustation, diaporama et export PowerPoint.","url":"https://issatenor2023-ui.github.io/nimba-design/"},{"id":"app-nimba-browser","cat":"pro","icon":"🧭","tag":"Navigation","title":"Nimba Browser","desc":"Navigateur-lanceur sécurisé vers Google, Yandex, Bing et DuckDuckGo, en français, anglais et russe.","url":"https://issatenor2023-ui.github.io/nimba-browser/"},{"id":"app-allo-police","cat":"pro","icon":"🚨","tag":"Urgence","title":"Allo Police","desc":"Appel d'urgence géolocalisé et signalement citoyen — prototype conçu pour la Guinée.","url":"https://issatenor2023-ui.github.io/allo-police/","visible":false}],"security":{"accounts":[{"id":"owner","name":"Idrissa","login":"idrissa","role":"admin","passwordHash":"cdccf4a4aa6a95a085db1fe87b0de8e51cd5b1021480db9dd5ec807604c83011"}]}};
 
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function $(s,r){return (r||document).querySelector(s);}
@@ -676,12 +711,28 @@ function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=c
 function cleanUrl(u){u=String(u||"").trim(); if(!u)return "#"; if(/^https?:\/\//i.test(u))return u; if(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(u))return "https://"+u; return "#";}
 
 /* ---------- Modèle : version publiée dans le fichier + brouillon local ---------- */
+function normalizeSecurity(sec){
+  var base=clone(DEFAULT_MODEL.security||{accounts:[]});
+  if(!sec||!Array.isArray(sec.accounts)||!sec.accounts.length)return base;
+  var accs=[];
+  sec.accounts.forEach(function(a){
+    if(!a||!a.login||!a.passwordHash)return;
+    accs.push({id:a.id||("acc-"+String(a.login)),name:a.name||String(a.login),login:String(a.login).toLowerCase(),role:a.role==="admin"?"admin":"editor",passwordHash:String(a.passwordHash)});
+  });
+  if(!accs.length)return base;
+  if(!accs.some(function(a){return a.role==="admin";})){
+    var owner=base.accounts&&base.accounts[0];
+    if(owner&&!accs.some(function(a){return a.login===owner.login;}))accs.unshift(owner);
+    else if(owner)accs[0].role="admin";
+  }
+  return {accounts:accs};
+}
 var embedEl=document.getElementById("idrissadev-content");
 var baseModel=clone(DEFAULT_MODEL);
 if(embedEl){
   try{
     var emb=JSON.parse(embedEl.textContent);
-    if(emb&&emb.content&&Array.isArray(emb.apps)) baseModel={version:2,content:Object.assign({},DEFAULT_MODEL.content,emb.content),apps:emb.apps};
+    if(emb&&emb.content&&Array.isArray(emb.apps)) baseModel={version:2,content:Object.assign({},DEFAULT_MODEL.content,emb.content),apps:emb.apps,security:normalizeSecurity(emb.security)};
   }catch(e){}
 }
 var model=clone(baseModel);
@@ -691,10 +742,11 @@ try{
   if(rawDraft){
     var d=JSON.parse(rawDraft);
     if(d&&d.content&&Array.isArray(d.apps)){
-      var dNorm={version:2,content:d.content,apps:d.apps};
+      var dSec=normalizeSecurity(d.security||baseModel.security);
+      var dNorm={version:2,content:d.content,apps:d.apps,security:dSec};
       if(JSON.stringify(dNorm)===JSON.stringify(baseModel)){ localStorage.removeItem(DRAFT_KEY); }
       else{
-        model={version:2,content:Object.assign({},baseModel.content,d.content),apps:d.apps};
+        model={version:2,content:Object.assign({},baseModel.content,d.content),apps:d.apps,security:dSec};
         draftExists=true; draftTime=d._savedAt||"";
       }
     }
@@ -800,10 +852,41 @@ function onModelChange(){
 var adm=document.getElementById("adm");
 function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");}
 function sha256(str){ if(window.crypto&&crypto.subtle) return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(hex); return Promise.reject(new Error("Connexion sécurisée indisponible sur cette page.")); }
+var currentAccount=null;
+function getAccounts(){ return (model.security&&Array.isArray(model.security.accounts))?model.security.accounts:[]; }
+function getSessionAccount(){
+  var id=null; try{id=sessionStorage.getItem(SESSION_KEY);}catch(e){}
+  if(!id)return null; var accs=getAccounts();
+  if(id==="1")return accs.filter(function(a){return a.role==="admin";})[0]||accs[0]||null;
+  return accs.filter(function(a){return a.id===id;})[0]||null;
+}
+function updateCurrentUserLabel(){
+  currentAccount=getSessionAccount(); if(!currentAccount)return;
+  var nm=currentAccount.name||currentAccount.login||"Utilisateur";
+  var un=document.getElementById("admUserName"); if(un)un.textContent=nm;
+  var av=document.getElementById("admAvatar"); if(av){var parts=nm.trim().split(/\s+/); av.textContent=((parts[0]||"")[0]||"U").toUpperCase()+((parts[1]||"")[0]||"").toUpperCase();}
+  var w=document.getElementById("admWelcome"); if(w)w.textContent="Bienvenue "+nm+". Modifiez le contenu, regardez l'aperçu, puis publiez.";
+  var note=document.getElementById("admAccountNotice"); if(note){note.className="adm-note ok"; note.textContent="Connecté en tant que "+nm+" ("+(currentAccount.login||"")+") — "+(currentAccount.role==="admin"?"administrateur":"éditeur")+".";}
+  var adminOnly=document.getElementById("admEditorAdminOnly"); if(adminOnly)adminOnly.style.display=currentAccount.role==="admin"?"block":"none";
+}
+function renderEditorsList(){
+  var host=document.getElementById("admEditorsList"); if(!host)return; host.textContent="";
+  getAccounts().forEach(function(a){
+    var row=el("div","adm-account"); var who=el("div","who"); who.appendChild(el("b",null,a.name||a.login)); who.appendChild(el("small",null,"Identifiant : "+a.login)); row.appendChild(who);
+    row.appendChild(el("span","adm-role"+(a.role==="admin"?" admin":""),a.role==="admin"?"Administrateur":"Éditeur"));
+    if(a.role!=="admin"){
+      var del=el("button","adm-btn danger small","Supprimer"); del.type="button";
+      del.addEventListener("click",function(){ if(confirm("Supprimer l'éditeur « "+(a.name||a.login)+" » ?")){ var arr=getAccounts(); var idx=arr.findIndex(function(x){return x.id===a.id;}); if(idx>=0)arr.splice(idx,1); saveDraftNow(); refreshDashStatus(); renderAccountsUI(); notify("Éditeur supprimé. Publiez pour appliquer partout.","info"); } });
+      row.appendChild(del);
+    }
+    host.appendChild(row);
+  });
+}
+function renderAccountsUI(){ updateCurrentUserLabel(); if(currentAccount&&currentAccount.role==="admin")renderEditorsList(); }
 function openLogin(){
   adm.classList.add("open","login"); adm.setAttribute("aria-hidden","false"); document.body.classList.add("adm-open");
   var e=document.getElementById("admLoginErr"); if(e)e.classList.remove("show");
-  setTimeout(function(){var p=document.getElementById("admPass"); if(p)p.focus();},80);
+  setTimeout(function(){var u=document.getElementById("admUser"),p=document.getElementById("admPass"); if(u&&!u.value)u.focus(); else if(p)p.focus();},80);
 }
 var livePreviewFrame=document.getElementById("admPreviewFrame");
 function sendLivePreview(){
@@ -819,25 +902,59 @@ function ensureLivePreview(){
 if(livePreviewFrame){ livePreviewFrame.addEventListener("load",function(){ setTimeout(sendLivePreview,60); }); }
 function openAdmin(tab){
   adm.classList.add("open"); adm.classList.remove("login"); adm.setAttribute("aria-hidden","false"); document.body.classList.add("adm-open");
-  refreshDashStatus(); updateStateUI(); updateTokenUI(); renderLastPub();
+  renderAccountsUI(); refreshDashStatus(); updateStateUI(); updateTokenUI(); renderLastPub();
   var q=new URLSearchParams(location.search); if(!tab)tab=q.get("tab")||"dash"; if(!TAB_TITLES[tab])tab="dash";
   switchTab(tab);
 }
 function closeAdmin(){
-  adm.classList.remove("open","login"); adm.setAttribute("aria-hidden","true"); document.body.classList.remove("adm-open");
+  adm.classList.remove("open","login"); adm.setAttribute("aria-hidden","true"); document.body.classList.remove("adm-open"); currentAccount=null;
   try{ history.replaceState(null,"",location.pathname); }catch(e){}
 }
 document.getElementById("admLoginForm").addEventListener("submit",function(ev){
   ev.preventDefault();
-  var input=document.getElementById("admPass"), err=document.getElementById("admLoginErr"); if(!input)return;
-  var val=input.value||"";
-  if(!val){ err.textContent="Saisissez le mot de passe."; err.classList.add("show"); return; }
+  var userEl=document.getElementById("admUser"), input=document.getElementById("admPass"), err=document.getElementById("admLoginErr"); if(!input)return;
+  var user=((userEl&&userEl.value)||"").trim().toLowerCase(), val=input.value||"";
+  if(!user||!val){ err.textContent="Saisissez votre identifiant et votre mot de passe."; err.classList.add("show"); return; }
+  var acc=getAccounts().filter(function(a){return String(a.login||"").toLowerCase()===user;})[0];
   sha256(val).then(function(h){
-    if(h===ADMIN_HASH){ try{sessionStorage.setItem(SESSION_KEY,"1");}catch(e){} input.value=""; err.classList.remove("show"); var startTab=(new URLSearchParams(location.search).get("tab")||"dash"); try{history.replaceState(null,"","?admin=1&tab="+encodeURIComponent(startTab));}catch(e){} openAdmin(startTab); }
-    else{ err.textContent="Mot de passe incorrect. Réessayez."; err.classList.add("show"); input.value=""; input.focus(); }
+    if(acc&&h===acc.passwordHash){ try{sessionStorage.setItem(SESSION_KEY,acc.id);}catch(e){} input.value=""; err.classList.remove("show"); var startTab=(new URLSearchParams(location.search).get("tab")||"dash"); try{history.replaceState(null,"","?admin=1&tab="+encodeURIComponent(startTab));}catch(e){} openAdmin(startTab); }
+    else{ err.textContent="Identifiant ou mot de passe incorrect."; err.classList.add("show"); input.value=""; input.focus(); }
   }).catch(function(e){ err.textContent=e.message||"Erreur de connexion."; err.classList.add("show"); });
 });
-document.getElementById("admLogout").addEventListener("click",function(){ try{sessionStorage.removeItem(SESSION_KEY);}catch(e){} closeAdmin(); });
+document.getElementById("admLogout").addEventListener("click",function(){ try{sessionStorage.removeItem(SESSION_KEY);}catch(e){} currentAccount=null; closeAdmin(); });
+
+/* ---------- Mot de passe et éditeurs ---------- */
+document.getElementById("admChangePass").addEventListener("click",function(){
+  var cur=document.getElementById("admCurrentPass"), np=document.getElementById("admNewPass"), cp=document.getElementById("admConfirmPass");
+  var u=getSessionAccount(); if(!u){notify("Session expirée. Reconnectez-vous.","bad");return;}
+  var curVal=cur.value||"", newVal=np.value||"", conf=cp.value||"";
+  if(!curVal||!newVal||!conf){notify("Remplissez les trois champs du mot de passe.","bad");return;}
+  if(newVal.length<6){notify("Le nouveau mot de passe doit contenir au moins 6 caractères.","bad");return;}
+  if(newVal!==conf){notify("Les deux nouveaux mots de passe ne correspondent pas.","bad");return;}
+  sha256(curVal).then(function(h){
+    if(h!==u.passwordHash){notify("Mot de passe actuel incorrect.","bad");return;}
+    return sha256(newVal).then(function(nh){
+      if(nh===u.passwordHash){notify("Le nouveau mot de passe doit être différent de l'actuel.","bad");return;}
+      u.passwordHash=nh; saveDraftNow(); refreshDashStatus(); cur.value=""; np.value=""; cp.value="";
+      var note=document.getElementById("admAccountNotice"); if(note){note.className="adm-note ok"; note.textContent="Mot de passe modifié pour "+(u.name||u.login)+". Cliquez sur Publier pour l'appliquer partout.";}
+      notify("Mot de passe modifié. Cliquez sur Publier pour l'appliquer partout.","ok");
+    });
+  }).catch(function(e){notify(e.message||"Impossible de modifier le mot de passe.","bad");});
+});
+document.getElementById("admAddEditor").addEventListener("click",function(){
+  if(!currentAccount||currentAccount.role!=="admin"){notify("Seul l'administrateur peut ajouter un éditeur.","bad");return;}
+  var nameEl=document.getElementById("admNewEditorName"), loginEl=document.getElementById("admNewEditorLogin"), passEl=document.getElementById("admNewEditorPass");
+  var name=(nameEl.value||"").trim(), login=(loginEl.value||"").trim().toLowerCase(), pass=passEl.value||"";
+  if(!name){notify("Saisissez le nom affiché de l'éditeur.","bad");return;}
+  if(!/^[a-z0-9._-]{3,24}$/.test(login)){notify("L'identifiant doit contenir 3 à 24 caractères : lettres minuscules, chiffres, point, tiret ou underscore.","bad");return;}
+  if(getAccounts().some(function(a){return String(a.login).toLowerCase()===login;})){notify("Cet identifiant existe déjà. Choisissez-en un autre.","bad");return;}
+  if(pass.length<6){notify("Le mot de passe de l'éditeur doit contenir au moins 6 caractères.","bad");return;}
+  sha256(pass).then(function(h){
+    getAccounts().push({id:"ed-"+Date.now(),name:name,login:login,role:"editor",passwordHash:h});
+    saveDraftNow(); refreshDashStatus(); renderAccountsUI(); nameEl.value=""; loginEl.value=""; passEl.value="";
+    notify("Éditeur « "+name+" » ajouté. Publiez pour permettre sa connexion sur le site en ligne.","ok");
+  }).catch(function(e){notify(e.message||"Impossible d'ajouter l'éditeur.","bad");});
+});
 
 /* ---------- Navigation entre les onglets ---------- */
 var TAB_TITLES={dash:"Tableau de bord",content:"WebBuilder",apps:"Applications",settings:"Réglages & publication"};
@@ -1016,7 +1133,7 @@ function publishSite(){
   }).then(function(meta){
     if(!meta||!meta.sha||!meta.content)throw new Error("Réponse GitHub inattendue.");
     var current=b64ToUtf8(meta.content);
-    var json=JSON.stringify({version:2,content:model.content,apps:model.apps}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
+    var json=JSON.stringify({version:2,content:model.content,apps:model.apps,security:model.security}).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029");
     var re=/<script type="application\/json" id="idrissadev-content">[\s\S]*?<\/script>/;
     if(!re.test(current))throw new Error("Le fichier index.html du dépôt ne contient pas le modèle éditable. Publiez d'abord la version livrée par Twin.");
     var newHtml=current.replace(re,'<script type="application/json" id="idrissadev-content">'+json+"<"+"/script>");
@@ -1031,7 +1148,7 @@ function publishSite(){
     var sha=(out.commit&&out.commit.sha)||"", url=(out.commit&&out.commit.html_url)||"";
     baseModel=clone(model);
     if(JSON.stringify(model)===JSON.stringify(baseModel)){draftExists=false;}
-    var jsonClean=JSON.stringify({version:2,content:model.content,apps:model.apps}).replace(/</g,"\\u003c");
+    var jsonClean=JSON.stringify({version:2,content:model.content,apps:model.apps,security:model.security}).replace(/</g,"\\u003c");
     var embed=document.getElementById("idrissadev-content"); if(embed)embed.textContent=jsonClean;
     try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(Object.assign({},model,{_savedAt:draftTime||""}))); localStorage.setItem(LASTPUB_KEY,JSON.stringify({at:new Date().toISOString(),sha:sha,url:url})); }catch(e){}
     updateStateUI(); refreshDashStatus(); renderLastPub(); renderAppsEditor();
@@ -1048,14 +1165,14 @@ document.getElementById("admReset").addEventListener("click",function(){
   if(!confirm("Annuler toutes les modifications non publiées et revenir à la version publiée du site ?"))return;
   try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
   var live=clone(baseModel); model=live; draftExists=false; draftTime="";
-  buildContentForms(); renderAppsEditor(); applyModel(); sendLivePreview(); updateStateUI(); refreshDashStatus(); updateTokenUI(); renderLastPub(); notify("Modifications annulées : retour à la version publiée.","info");
+  buildContentForms(); renderAppsEditor(); applyModel(); sendLivePreview(); renderAccountsUI(); updateStateUI(); refreshDashStatus(); updateTokenUI(); renderLastPub(); notify("Modifications annulées : retour à la version publiée.","info");
 });
 function buildStandaloneHtml(){
   var cloneDoc=document.documentElement.cloneNode(true);
   // Retire l'état runtime du panneau et réinjecte le modèle à jour
   var admClone=cloneDoc.querySelector("#adm"); if(admClone){admClone.classList.remove("open","login"); admClone.setAttribute("aria-hidden","true");}
   var bodyClone=cloneDoc.querySelector("body"); if(bodyClone)bodyClone.classList.remove("adm-open");
-  var embed=cloneDoc.querySelector("#idrissadev-content"); if(embed)embed.textContent=JSON.stringify({version:2,content:model.content,apps:model.apps}).replace(/</g,"\\u003c");
+  var embed=cloneDoc.querySelector("#idrissadev-content"); if(embed)embed.textContent=JSON.stringify({version:2,content:model.content,apps:model.apps,security:model.security}).replace(/</g,"\\u003c");
   // Remet la grille d'applications dans l'ordre du modèle
   var grid=cloneDoc.querySelector("#grid");
   if(grid){ grid.innerHTML=""; model.apps.filter(function(app){return app.visible!==false;}).forEach(function(app){var a=document.createElement("a"); a.className="card"; a.setAttribute("data-cat",app.cat||"pro"); var u=cleanUrl(app.url); a.setAttribute("href",u); a.setAttribute("target","_blank"); a.setAttribute("rel","noopener"); var top=document.createElement("div"); top.className="top"; var ic=document.createElement("div"); ic.className="appic"; ic.textContent=app.icon||"✨"; var tg=document.createElement("span"); tg.className="tag"; tg.textContent=app.tag||""; top.appendChild(ic); top.appendChild(tg); a.appendChild(top); var h=document.createElement("h3"); h.textContent=app.title||""; a.appendChild(h); var p=document.createElement("p"); p.textContent=app.desc||""; a.appendChild(p); var go=document.createElement("span"); go.className="go"; go.textContent="Ouvrir "; var ar=document.createElement("span"); ar.textContent="→"; go.appendChild(ar); a.appendChild(go); grid.appendChild(a);}); }
@@ -1081,8 +1198,7 @@ buildContentForms(); renderAppsEditor(); applyModel(); updateStateUI(); updateTo
 (function(){
   var p=new URLSearchParams(location.search); var want=p.get("admin")==="1"||location.hash==="#admin";
   if(want){
-    var authed=false; try{authed=sessionStorage.getItem(SESSION_KEY)==="1";}catch(e){}
-    if(authed) openAdmin(p.get("tab")||"dash"); else openLogin();
+    if(getSessionAccount()) openAdmin(p.get("tab")||"dash"); else openLogin();
   }
 })();
 })();
