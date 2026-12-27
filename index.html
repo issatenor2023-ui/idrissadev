@@ -706,7 +706,7 @@ var DEFAULT_MODEL={"version":2,"content":{"brand.mark":"ID","brand.name":"IDRISS
 
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function $(s,r){return (r||document).querySelector(s);}
-function $(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!==undefined&&txt!==null)e.textContent=txt; return e;}
 function cleanUrl(u){u=String(u||"").trim(); if(!u)return "#"; if(/^https?:\/\//i.test(u))return u; if(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(u))return "https://"+u; return "#";}
 
@@ -767,7 +767,7 @@ function applyModel(){
   var c=model.content;
   document.title=c["meta.title"]||"IDRISSA DEV";
   var md=$('meta[name="description"]'); if(md)md.setAttribute("content",c["meta.description"]||"");
-  $(".adm-logo").forEach(function(x){x.textContent=c["brand.mark"]||"ID";});
+  $$(".adm-logo").forEach(function(x){x.textContent=c["brand.mark"]||"ID";});
   var bs=$(".brand > span:not(.mark)");
   if(bs){ bs.textContent=""; bs.appendChild(document.createTextNode(c["brand.name"]||"")); var sm=el("small",null,c["brand.sub"]||""); bs.appendChild(sm); }
   var gh=$("a.navgh"); if(gh){ gh.href=cleanUrl(c["contact.githubUrl"]); var gs=gh.querySelector("span"); if(gs)gs.textContent=c["contact.githubLabel"]||"GitHub"; }
@@ -779,20 +779,20 @@ function applyModel(){
   var b1=$(".hero .cta .btn.primary");
   if(b1){ b1.textContent=c["hero.cta1"]||""; var ar=el("span",null,"→"); ar.setAttribute("aria-hidden","true"); b1.appendChild(document.createTextNode(" ")); b1.appendChild(ar); }
   var b2=$(".hero .cta .btn.ghost"); if(b2)b2.textContent=c["hero.cta2"]||"";
-  $(".hero .stats .stat").forEach(function(st,i){
+  $$(".hero .stats .stat").forEach(function(st,i){
     var n=i+1; var v=st.querySelector("b em"); if(v)v.textContent=c["hero.stat"+n+".value"]||"";
     var l=st.querySelector("span"); if(l)l.textContent=c["hero.stat"+n+".label"]||"";
   });
   var badge=$(".badge-float");
   if(badge){ badge.textContent=""; badge.appendChild(el("b",null,"●")); badge.appendChild(document.createTextNode(" "+(c["hero.badge"]||""))); }
   ["kicker","title","lead"].forEach(function(k){var e=$("#services .sec-head "+ (k==="kicker"?".kicker":k==="title"?"h2":"p")); if(e)e.textContent=c["services."+k]||"";});
-  $("#services .pillar").forEach(function(p,i){var ic=p.querySelector(".ic"); if(ic)ic.textContent=c["services.i"+i+".icon"]||""; var h=p.querySelector("h3"); if(h)h.textContent=c["services.i"+i+".title"]||""; var t=p.querySelector("p"); if(t)t.textContent=c["services.i"+i+".text"]||"";});
+  $$("#services .pillar").forEach(function(p,i){var ic=p.querySelector(".ic"); if(ic)ic.textContent=c["services.i"+i+".icon"]||""; var h=p.querySelector("h3"); if(h)h.textContent=c["services.i"+i+".title"]||""; var t=p.querySelector("p"); if(t)t.textContent=c["services.i"+i+".text"]||"";});
   var ak=$("#apps .sec-head .kicker"); if(ak)ak.textContent=c["apps.kicker"]||"";
   var at=$("#apps .sec-head h2"); if(at)at.textContent=c["apps.title"]||"";
   var al=$("#apps .sec-head p"); if(al)al.textContent=c["apps.lead"]||"";
   var pk=$("#approach .sec-head .kicker"); if(pk)pk.textContent=c["approach.kicker"]||"";
   var pt=$("#approach .sec-head h2"); if(pt)pt.textContent=c["approach.title"]||"";
-  $("#approach .principles .pr").forEach(function(p,i){var n=p.querySelector(".num"); if(n)n.textContent=c["approach.i"+i+".num"]||""; var b=p.querySelector("b"); if(b)b.textContent=c["approach.i"+i+".title"]||""; var s=p.querySelector("span"); if(s)s.textContent=c["approach.i"+i+".text"]||"";});
+  $$("#approach .principles .pr").forEach(function(p,i){var n=p.querySelector(".num"); if(n)n.textContent=c["approach.i"+i+".num"]||""; var b=p.querySelector("b"); if(b)b.textContent=c["approach.i"+i+".title"]||""; var s=p.querySelector("span"); if(s)s.textContent=c["approach.i"+i+".text"]||"";});
   var ch=$("#contact .band h2"); if(ch)ch.textContent=c["contact.title"]||"";
   var cp=$("#contact .band p"); if(cp)cp.textContent=c["contact.text"]||"";
   var cm=$("#contact .band .btn.primary"); if(cm){ cm.href="mailto:"+String(c["contact.email"]||"").trim(); cm.textContent=c["contact.emailLabel"]||"Me contacter"; }
@@ -803,8 +803,8 @@ function applyModel(){
   renderApps();
 }
 function applyFilter(){
-  $("#grid .card").forEach(function(card){ var cat=card.getAttribute("data-cat"); card.classList.toggle("hide",currentCat!=="all" && cat!==currentCat); });
-  $("#filters .fbtn").forEach(function(b){ b.classList.toggle("active",b.getAttribute("data-cat")===currentCat); });
+  $$("#grid .card").forEach(function(card){ var cat=card.getAttribute("data-cat"); card.classList.toggle("hide",currentCat!=="all" && cat!==currentCat); });
+  $$("#filters .fbtn").forEach(function(b){ b.classList.toggle("active",b.getAttribute("data-cat")===currentCat); });
 }
 function renderApps(){
   var grid=document.getElementById("grid"); if(!grid)return;
@@ -820,13 +820,13 @@ function renderApps(){
 function onFilterClick(){
   var cat=this.getAttribute("data-cat")||"all"; currentCat=cat; applyFilter();
 }
-$("#filters .fbtn").forEach(function(b){ b.addEventListener("click",onFilterClick); });
+$$("#filters .fbtn").forEach(function(b){ b.addEventListener("click",onFilterClick); });
 
 /* ---------- Brouillon local ---------- */
 var saveTimer=null, draftLabel="";
 function updateStateUI(){
   var msg=draftExists ? ("Brouillon enregistré sur cet appareil"+(draftTime?" à "+draftTime:"")+" — pas encore publié.") : "Aucune modification en attente : le site correspond à la version publiée.";
-  $(".adm-state").forEach(function(x){ x.innerHTML=""; var b=el("b",null,draftExists?"● Brouillon non publié":"✓ À jour"); x.appendChild(b); x.appendChild(document.createTextNode(" — "+msg)); });
+  $$(".adm-state").forEach(function(x){ x.innerHTML=""; var b=el("b",null,draftExists?"● Brouillon non publié":"✓ À jour"); x.appendChild(b); x.appendChild(document.createTextNode(" — "+msg)); });
   var sd=document.getElementById("statDraft"); if(sd)sd.textContent=draftExists?"Brouillon":"À jour";
   var sf=document.getElementById("statFields"); if(sf)sf.textContent=String(Object.keys(model.content).length);
   var visCount=model.apps.filter(function(a){return a.visible!==false;}).length;
@@ -959,14 +959,14 @@ document.getElementById("admAddEditor").addEventListener("click",function(){
 /* ---------- Navigation entre les onglets ---------- */
 var TAB_TITLES={dash:"Tableau de bord",content:"WebBuilder",apps:"Applications",settings:"Réglages & publication"};
 function switchTab(tab){
-  $("#admNav button").forEach(function(b){ b.classList.toggle("active",b.getAttribute("data-tab")===tab); });
-  $("#adm .adm-panel").forEach(function(p){ p.classList.toggle("active",p.id==="panel-"+tab); });
+  $$("#admNav button").forEach(function(b){ b.classList.toggle("active",b.getAttribute("data-tab")===tab); });
+  $$("#adm .adm-panel").forEach(function(p){ p.classList.toggle("active",p.id==="panel-"+tab); });
   var t=document.getElementById("admTopTitle"); if(t)t.textContent=TAB_TITLES[tab]||"Administration";
   var body=document.getElementById("admBody"); if(body)body.scrollTop=0;
   if(tab==="content")ensureLivePreview();
 }
-$("#admNav button").forEach(function(b){ b.addEventListener("click",function(){ switchTab(b.getAttribute("data-tab")); }); });
-$("#adm [data-goto]").forEach(function(b){ b.addEventListener("click",function(){ switchTab(b.getAttribute("data-goto")); }); });
+$$("#admNav button").forEach(function(b){ b.addEventListener("click",function(){ switchTab(b.getAttribute("data-tab")); }); });
+$$("#adm [data-goto]").forEach(function(b){ b.addEventListener("click",function(){ switchTab(b.getAttribute("data-goto")); }); });
 
 /* ---------- Formulaire de contenu ---------- */
 var SCHEMA=[
@@ -1103,7 +1103,7 @@ document.getElementById("admTestToken").addEventListener("click",function(){
 function notify(msg,type){ var t=document.getElementById("admToast"); if(!t)return; t.textContent=msg; t.className="adm-toast show "+(type||"info"); clearTimeout(notify._t); notify._t=setTimeout(function(){t.className="adm-toast";},5200); }
 function utf8ToB64(str){var bytes=new TextEncoder().encode(str),bin="",chunk=0x8000;for(var i=0;i<bytes.length;i+=chunk){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));}return btoa(bin);}
 function b64ToUtf8(b64){var bin=atob(b64.replace(/\s/g,"")),bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}
-function setButtonsBusy(busy){ $("#adm [data-publish]").forEach(function(b){ b.disabled=busy; b.style.opacity=busy?"0.55":""; }); }
+function setButtonsBusy(busy){ $$("#adm [data-publish]").forEach(function(b){ b.disabled=busy; b.style.opacity=busy?"0.55":""; }); }
 function refreshDashStatus(){
   var t=getToken(), ds=document.getElementById("admDashStatus"); if(ds){ if(!t){ds.className="adm-note warn";ds.textContent="Jeton GitHub non configuré : allez dans Réglages pour relier la publication.";} else if(draftExists){ds.className="adm-note warn";ds.textContent="Modifications en brouillon prêtes à publier. Cliquez sur « Publier ».";} else {ds.className="adm-note ok";ds.textContent="Tout est à jour. Vous pouvez modifier le contenu ou gérer les applications.";} }
   updateStateUI();
@@ -1159,7 +1159,7 @@ function publishSite(){
     notify(e.message||"La publication a échoué.","bad");
   }).then(function(){ setButtonsBusy(false); });
 }
-$("#adm [data-publish]").forEach(function(b){ b.addEventListener("click",publishSite); });
+$$("#adm [data-publish]").forEach(function(b){ b.addEventListener("click",publishSite); });
 document.getElementById("admReset").addEventListener("click",function(){
   if(!draftExists){notify("Aucune modification non publiée à annuler.","info");return;}
   if(!confirm("Annuler toutes les modifications non publiées et revenir à la version publiée du site ?"))return;
@@ -1202,7 +1202,6 @@ buildContentForms(); renderAppsEditor(); applyModel(); updateStateUI(); updateTo
   }
 })();
 })();
-
 </script>
 </body>
 </html>
