@@ -298,6 +298,37 @@ body.adm-open .builder-fab,.preview-mode .builder-fab,.preview-mode .adm-link{di
 .adm-role.admin{background:#edfaef;color:#007017;border-color:#00a32a}
 
 </style>
+<style id="mobile-fix-20261230">
+html{overflow-x:hidden}
+.adm-shell{min-height:0}
+.adm-body{min-height:0}
+@media (max-width:560px){
+  .nav{gap:10px}
+  .brand{font-size:13px;gap:8px;min-width:0}
+  .brand small{display:none}
+  .mark{width:32px;height:32px;min-width:32px;font-size:13px}
+  nav.links{gap:2px;min-width:0}
+  nav.links a{padding:7px 6px;font-size:12.5px;white-space:nowrap}
+  .navgh{padding:7px 8px}
+  .adm-top{gap:6px;padding:6px 10px;min-height:48px;flex-wrap:nowrap}
+  .adm-top h1{font-size:14px;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .adm-top .adm-btn.small{padding:6px 7px;font-size:11px}
+  .adm-top .adm-user{gap:4px}
+  .adm-avatar{width:24px;height:24px;font-size:10px}
+  #admLogout{padding:6px 7px;font-size:11px}
+  .adm-body{padding:14px 12px 60px;height:calc(100vh - 92px);height:calc(100dvh - 92px);max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);flex:0 0 auto;overflow-y:auto;overscroll-behavior:contain}
+  .adm-title{font-size:21px}
+  .adm-sub{font-size:13px;margin-bottom:14px}
+  .adm-preview-wrap{display:none}
+  .adm-builder{display:block}
+  .adm-card{padding:14px 12px}
+  .adm-savebar{flex-wrap:wrap;gap:8px;margin:16px -12px -60px;padding:8px 10px}
+  .adm-savebar .adm-state{flex:1 1 100%;min-width:0}
+  .adm-nav button{padding:13px 11px;font-size:12.5px}
+  .adm-nav button span.ico{width:16px;font-size:13px}
+}
+@media (max-width:340px){ nav.links a[href="#contact"]{display:none} }
+</style>
 </head>
 <body>
 <div class="bg"></div>
