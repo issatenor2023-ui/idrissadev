@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var h=location.hostname.toLowerCase();if(h==="issatenor2023-ui.github.io"&&location.pathname.indexOf("/idrissadev")===0){location.replace("https://idrissdev.dpdns.org/"+location.search+location.hash);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05080f">
 <title>IDRISSA DEV — Développeur d'applications web & mobiles</title>
@@ -774,22 +775,25 @@ if(embedEl){
 }
 var model=clone(baseModel);
 var draftExists=false, draftTime="";
-try{
-  var rawDraft=localStorage.getItem(DRAFT_KEY);
-  if(rawDraft){
-    var d=JSON.parse(rawDraft);
-    if(d&&d.content&&Array.isArray(d.apps)){
-      var dSec=normalizeSecurity(d.security||baseModel.security);
-      var dNorm={version:2,content:d.content,apps:d.apps,security:dSec};
-      if(JSON.stringify(dNorm)===JSON.stringify(baseModel)){ localStorage.removeItem(DRAFT_KEY); }
-      else{
-        model={version:2,content:Object.assign({},baseModel.content,d.content),apps:d.apps,security:dSec};
-        draftExists=true; draftTime=d._savedAt||"";
-      }
+function isPlaceholderApp(a){ return !!(a && a.title==="Nouvelle application" && a.desc==="Décrivez ici cette application en une ou deux phrases."); }
+function loadLocalDraft(){
+  try{
+    var raw=localStorage.getItem(DRAFT_KEY); if(!raw)return false;
+    var d=JSON.parse(raw); if(!d||!d.content||!Array.isArray(d.apps))return false;
+    var cleaned=d.apps.filter(function(a){return !isPlaceholderApp(a);});
+    var removed=d.apps.length-cleaned.length;
+    var dSec=normalizeSecurity(d.security||baseModel.security);
+    var dNorm={version:2,content:d.content,apps:cleaned,security:dSec};
+    if(JSON.stringify(dNorm)===JSON.stringify(baseModel)){
+      try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+      draftExists=false; draftTime=""; model=clone(baseModel); return false;
     }
-  }
-}catch(e){}
-
+    if(removed>0){ try{ d.apps=cleaned; localStorage.setItem(DRAFT_KEY,JSON.stringify(d)); }catch(e){} }
+    model={version:2,content:Object.assign({},baseModel.content,d.content),apps:cleaned,security:dSec};
+    draftExists=true; draftTime=d._savedAt||"";
+    return true;
+  }catch(e){ return false; }
+}
 var PREVIEW_MODE=false;
 try{
   if(new URLSearchParams(location.search).get("preview")==="1"){
@@ -938,6 +942,8 @@ function ensureLivePreview(){
 }
 if(livePreviewFrame){ livePreviewFrame.addEventListener("load",function(){ setTimeout(sendLivePreview,60); }); }
 function openAdmin(tab){
+  loadLocalDraft();
+  buildContentForms(); renderAppsEditor(); applyModel();
   adm.classList.add("open"); adm.classList.remove("login"); adm.setAttribute("aria-hidden","false"); document.body.classList.add("adm-open");
   renderAccountsUI(); refreshDashStatus(); updateStateUI(); updateTokenUI(); renderLastPub();
   var q=new URLSearchParams(location.search); if(!tab)tab=q.get("tab")||"dash"; if(!TAB_TITLES[tab])tab="dash";
@@ -945,6 +951,7 @@ function openAdmin(tab){
 }
 function closeAdmin(){
   adm.classList.remove("open","login"); adm.setAttribute("aria-hidden","true"); document.body.classList.remove("adm-open"); currentAccount=null;
+  model=clone(baseModel); try{applyModel();}catch(e){}
   try{ history.replaceState(null,"",location.pathname); }catch(e){}
 }
 document.getElementById("admLoginForm").addEventListener("submit",function(ev){
